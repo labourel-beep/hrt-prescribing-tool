@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The HRT Club PRO · Prescriber Access — powered by eNavvi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --serif:"Cormorant Garamond","EB Garamond",Georgia,serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+
+  /* shared product-card tokens (HRT product imagery) */
+  --cream:#F5F0E6; --cream-deep:#EFE7D6; --sage:#E8E8D8; --sage-deep:#DCDCBE;
+  --dusty:#C9D2DC; --warm:#F5EAE0; --ink:#0A0A0A; --ink-soft:#2A2620;
+  --gray:#5C5751; --gray-mute:#8A857F; --line:#D6CFC0; --line-soft:#E8E2D5;
+  --teal:#86C5C0; --teal-deep:#5BA8A2; --green-ok:#2E7D5C; --red:#B23B3B; --red-bg:#FBEEEE;
+  --shadow-card:0 1px 2px rgba(10,10,10,.04),0 8px 32px rgba(10,10,10,.06);
+  --shadow-pop:0 2px 8px rgba(10,10,10,.06),0 24px 64px rgba(10,10,10,.10);
+
+  /* HRT Club PRO (green / rust / cream marketing) */
+  --h-cream:#F1EBDF; --h-paper:#FBF8F1; --h-card:#FCFAF4;
+  --h-forest:#1E3A2D; --h-forest-2:#15281E; --h-forest-soft:#2C4A3B;
+  --h-rust:#B85C38; --h-rust-soft:#C97A56;
+  --h-sage:#DBE4D5; --h-sage-2:#CDD9C3;
+  --h-ink:#1B2419; --h-gray:#5E665A; --h-gray-mute:#8C9285;
+  --h-line:#E3DDCF; --h-line-soft:#EDE8DC;
+  --h-shadow:0 1px 2px rgba(20,40,30,.04),0 14px 44px rgba(20,40,30,.08);
+  --h-shadow-pop:0 2px 10px rgba(20,40,30,.08),0 34px 80px rgba(20,40,30,.14);
+
+  /* eNavvi tool (dark-teal workspace) */
+  --e-bg:#0E3B36; --e-bg-2:#0A2D29; --e-panel:#13453E; --e-panel-2:#0C332E;
+  --e-card:#FFFFFF; --e-card-2:#F6FAF9;
+  --e-ink:#0E2A26; --e-ink-soft:#436259; --e-line:#E4EDEA;
+  --e-on:#E9F4F1; --e-on-soft:#9DBFB7; --e-on-mute:#6E938B;
+  --e-teal:#3BB7A0; --e-teal-bright:#5FD0BC; --e-teal-deep:#2A8C7B;
+  --e-gold:#E8B45A; --e-gold-soft:#F2D9A6; --e-red:#D9694E; --e-green:#3DA67E;
+  --e-shadow:0 1px 2px rgba(0,0,0,.16),0 20px 54px rgba(0,0,0,.30);
+  --e-shadow-sm:0 1px 2px rgba(0,0,0,.10),0 8px 22px rgba(0,0,0,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--h-cream);color:var(--h-ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit}
+.hidden{display:none !important}
+.surface{display:none}
+.surface.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(10,10,10,.18)}50%{box-shadow:0 0 0 14px rgba(10,10,10,0)}}
+@keyframes pulseW{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.22)}50%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+
+/* ===================== HRT CLUB PRO (marketing) ===================== */
+.hrt{background:var(--h-cream);min-height:100vh;color:var(--h-ink);font-family:var(--sans)}
+.hrt-banner{background:var(--h-forest);color:#E7E4D4;text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding:11px 24px}
+.hrt-banner .dot{color:var(--h-rust);margin:0 16px;font-size:9px;vertical-align:middle}
+.hrt-wrap{max-width:1200px;margin:0 auto;padding:0 44px}
+.hrt-head{display:flex;align-items:center;justify-content:space-between;padding:28px 0}
+.hrt-brand{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--h-forest);display:flex;align-items:center;gap:11px;letter-spacing:.01em}
+.pro-badge{font-family:var(--serif);font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--h-rust);background:rgba(184,92,56,.13);padding:4px 9px;border-radius:5px;text-transform:uppercase}
+.pro-badge.lt{color:var(--h-rust);background:rgba(184,92,56,.2)}
+.hrt-btn{display:inline-flex;align-items:center;gap:10px;background:var(--h-forest);color:#F4F1E6;padding:15px 28px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.02em;transition:transform .15s,opacity .15s;white-space:nowrap}
+.hrt-btn:hover{transform:translateY(-1px);opacity:.93}
+.hrt-btn.ghost{background:transparent;color:var(--h-forest);border:1px solid var(--h-forest)}
+.hrt-btn.ghost:hover{background:rgba(30,58,45,.06)}
+.hrt-btn.rust{background:var(--h-rust);color:#FCF6EF}
+.hrt-btn.lg{padding:18px 32px;font-size:14px}
+.hrt-eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--h-rust);margin-bottom:26px}
+.hrt-eyebrow::before{content:"";width:30px;height:1px;background:var(--h-rust)}
+.hrt-h1{font-family:var(--serif);font-size:82px;line-height:.97;font-weight:600;color:var(--h-ink);letter-spacing:-.01em}
+.hrt-h1 em{display:block;font-style:italic;color:var(--h-forest);font-weight:500}
+.hrt-lede{font-size:18px;line-height:1.62;color:var(--h-gray);max-width:540px;margin-top:30px}
+.hrt-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:54px 0 96px;position:relative}
+.hero-actions{display:flex;gap:14px;margin-top:40px;align-items:center;flex-wrap:wrap}
+.hero-side{position:relative;height:440px}
+.hero-blob{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 52% 42%,rgba(204,217,195,.85),rgba(219,228,213,0) 68%)}
+.hero-note{position:absolute;right:6px;bottom:96px;max-width:240px;font-size:15px;line-height:1.5;color:var(--h-gray)}
+.hrt-section{padding:30px 0 70px}
+.feat-head{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start;margin-bottom:50px}
+.feat-h2{font-family:var(--serif);font-size:56px;line-height:1.02;font-weight:600;color:var(--h-ink);letter-spacing:-.01em}
+.feat-sub{font-size:15px;line-height:1.6;color:var(--h-gray);padding-top:10px}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feat-card{background:var(--h-card);border:1px solid var(--h-line);border-radius:24px;padding:34px 30px;display:flex;flex-direction:column;box-shadow:var(--h-shadow)}
+.feat-num{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--h-rust);margin-bottom:24px}
+.feat-ic{width:54px;height:54px;border-radius:15px;background:var(--h-sage);display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+.feat-ic svg{width:24px;height:24px;stroke:var(--h-forest);fill:none;stroke-width:1.6}
+.feat-badge{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--h-forest);background:var(--h-sage);padding:7px 13px;border-radius:999px;margin-bottom:14px;align-self:flex-start}
+.feat-title{font-family:var(--serif);font-size:27px;font-weight:600;color:var(--h-ink);line-height:1.12;margin-bottom:14px}
+.feat-body{font-size:14.5px;line-height:1.55;color:var(--h-gray);margin-bottom:26px}
+.feat-list{display:flex;flex-direction:column;gap:14px;margin-top:auto}
+.feat-li{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--h-ink);line-height:1.4}
+.feat-li svg{width:16px;height:16px;stroke:var(--h-forest);fill:none;stroke-width:2;flex-shrink:0;margin-top:2px}
+.feat-li b{font-weight:600}
+.feat-div{height:1px;background:var(--h-line);margin:22px 0 18px}
+.feat-price{display:flex;align-items:center;justify-content:space-between}
+.feat-price-l{font-size:13px;color:var(--h-gray);display:flex;align-items:center;gap:10px}
+.opt-tag{font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--h-rust);background:rgba(184,92,56,.14);padding:4px 8px;border-radius:5px}
+.feat-price-r{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--h-ink)}
+.feat-price-r span{font-family:var(--sans);font-size:13px;color:var(--h-gray);font-weight:400}
+.feat-fine{font-size:12px;line-height:1.5;color:var(--h-gray-mute);margin-top:14px}
+
+/* apply section */
+.apply-section{display:grid;grid-template-columns:.82fr 1.1fr;border-radius:28px;overflow:hidden;box-shadow:var(--h-shadow-pop);margin:30px 0 10px}
+.apply-left{background:var(--h-forest);color:#E7E4D4;padding:60px 52px}
+.apply-left .eyebrow-rust{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--h-rust-soft);margin-bottom:20px}
+.apply-left h2{font-family:var(--serif);font-size:46px;line-height:1.04;font-weight:600;color:#FCFAF2;margin-bottom:20px}
+.apply-left p{font-size:15px;line-height:1.6;color:#BFCBB9;margin-bottom:34px}
+.apply-checks{display:flex;flex-direction:column;gap:24px}
+.apply-check{display:flex;gap:14px;align-items:flex-start}
+.apply-check svg{width:20px;height:20px;stroke:var(--h-rust-soft);fill:none;stroke-width:2.4;flex-shrink:0;margin-top:2px}
+.apply-check .ac-t{font-size:15px;font-weight:600;color:#F4F1E6}
+.apply-check .ac-s{font-size:13px;color:#A9B6A2;margin-top:3px;line-height:1.45}
+.apply-form{background:var(--h-paper);padding:54px 52px}
+.form-title{font-family:var(--serif);font-size:34px;font-weight:600;color:var(--h-ink);margin-bottom:6px}
+.form-sub{font-size:14px;color:var(--h-gray);margin-bottom:30px}
+.ff-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.ff-row.one{grid-template-columns:1fr}
+.ff{display:flex;flex-direction:column;gap:8px}
+.ff label{font-size:12px;font-weight:600;color:var(--h-ink)}
+.ff label .req{color:var(--h-rust)}
+.ff input,.ff select{padding:14px 16px;border:1px solid var(--h-line);border-radius:12px;background:#FFFDF8;font-size:14.5px;color:var(--h-ink);transition:border-color .15s}
+.ff input::placeholder{color:var(--h-gray-mute)}
+.ff input:focus,.ff select:focus{outline:none;border-color:var(--h-forest)}
+.epcs-callout{display:flex;gap:16px;background:var(--h-sage);border-radius:16px;padding:22px 24px;margin:24px 0}
+.epcs-callout .shield{width:42px;height:42px;border-radius:12px;background:rgba(30,58,45,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.epcs-callout .shield svg{width:20px;height:20px;stroke:var(--h-forest);fill:none;stroke-width:1.8}
+.epcs-callout .ec-t{font-size:14.5px;font-weight:600;color:var(--h-ink);margin-bottom:5px}
+.epcs-callout .ec-b{font-size:13px;line-height:1.5;color:var(--h-forest-soft)}
+.summary-bar{display:flex;align-items:center;justify-content:space-between;background:var(--h-sage-2);border-radius:14px;padding:18px 22px;margin-bottom:22px}
+.summary-bar .sl{font-size:14px;font-weight:500;color:var(--h-ink)}
+.summary-bar .sr{font-size:14px;font-weight:600;color:var(--h-forest)}
+.attest{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--h-gray);margin-bottom:24px;cursor:pointer}
+.attest input{margin-top:2px;width:18px;height:18px;flex-shrink:0;accent-color:var(--h-forest)}
+.submit-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--h-forest);color:#F4F1E6;padding:18px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:.02em;transition:.15s}
+.submit-btn:hover{background:var(--h-forest-2)}
+/* approval */
+.approved{max-width:620px;margin:40px auto;text-align:center;background:var(--h-card);border:1px solid var(--h-line);border-radius:28px;padding:56px 48px;box-shadow:var(--h-shadow)}
+.approved .ck{width:78px;height:78px;border-radius:50%;background:var(--h-forest);margin:0 auto 26px;display:flex;align-items:center;justify-content:center}
+.approved .ck svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2.6}
+.approved h2{font-family:var(--serif);font-size:40px;font-weight:600;color:var(--h-ink);margin-bottom:14px}
+.approved p{font-size:16px;line-height:1.6;color:var(--h-gray);max-width:440px;margin:0 auto 32px}
+.approved .vrow{display:inline-flex;align-items:center;gap:10px;background:var(--h-sage);border-radius:999px;padding:10px 18px;font-size:13px;color:var(--h-forest);font-weight:500;margin-bottom:30px}
+.approved .vrow .vd{width:8px;height:8px;border-radius:50%;background:var(--h-forest)}
+/* footer */
+.hrt-foot{background:var(--h-forest);color:#B9C5B2;padding:78px 0 36px;margin-top:30px}
+.hrt-foot .fbrand{font-family:var(--serif);font-size:26px;font-weight:600;color:#FCFAF2;margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.foot-legal{font-size:13.5px;line-height:1.7;color:#9DAB96;max-width:680px}
+.foot-rule{height:1px;background:rgba(255,255,255,.12);margin:40px 0 26px}
+.foot-bottom{display:flex;justify-content:space-between;font-size:13px;color:#8E9C88;flex-wrap:wrap;gap:12px}
+.foot-bottom a{color:#9DAB96;margin-left:22px}
+.foot-bottom a:first-child{margin-left:0}
+
+/* ===================== eNavvi TOOL (workspace) ===================== */
+.enavvi{background:var(--e-bg);min-height:100vh;color:var(--e-on);font-family:var(--sans);position:relative;overflow-x:hidden}
+.enavvi::before{content:"";position:fixed;inset:0;background:radial-gradient(1100px 560px at 82% -12%,rgba(59,183,160,.12),transparent 58%),radial-gradient(900px 500px at 10% 110%,rgba(42,140,123,.10),transparent 60%);pointer-events:none;z-index:0}
+.e-top{position:sticky;top:0;z-index:50;background:rgba(9,42,38,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.e-top-inner{max-width:1240px;margin:0 auto;padding:15px 32px;display:flex;align-items:center;gap:24px}
+.e-brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:19px;letter-spacing:-.01em;color:#fff}
+.e-brand .dotmark{width:27px;height:27px;border-radius:8px;background:linear-gradient(135deg,var(--e-teal-bright),var(--e-teal-deep));display:flex;align-items:center;justify-content:center;font-size:15px;color:#06231F;font-weight:800}
+.e-brand .for{font-weight:400;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--e-on-soft);border-left:1px solid rgba(255,255,255,.16);padding-left:12px;margin-left:3px}
+.e-nav{display:flex;gap:5px;margin-left:6px}
+.e-nav a{font-size:13.5px;color:var(--e-on-soft);padding:9px 14px;border-radius:9px;transition:.15s;font-weight:500;cursor:pointer}
+.e-nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.e-nav a.on{color:#fff;background:rgba(59,183,160,.18)}
+.e-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.e-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;cursor:pointer;border:1px solid transparent;transition:.15s}
+.e-chip:hover{filter:brightness(1.08)}
+.e-chip .d{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.e-chip.locked{background:rgba(232,180,90,.14);color:var(--e-gold);border-color:rgba(232,180,90,.32)}
+.e-chip.locked .d{background:var(--e-gold)}
+.e-chip.active{background:rgba(61,166,126,.18);color:#86E2C0;border-color:rgba(61,166,126,.4)}
+.e-chip.active .d{background:#5FD0BC}
+.e-me{display:flex;align-items:center;gap:10px}
+.e-ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--e-teal),var(--e-teal-deep));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#06231F}
+.e-me-name{font-size:13px;color:var(--e-on);font-weight:500}
+.e-main{max-width:1240px;margin:0 auto;padding:44px 32px 130px;position:relative;z-index:1}
+.e-view{display:none}
+.e-view.on{display:block;animation:rise .35s ease}
+.e-crumb{font-size:12px;letter-spacing:.04em;color:var(--e-on-mute);margin-bottom:22px}
+.e-crumb a{color:var(--e-on-soft);cursor:pointer} .e-crumb .s{margin:0 9px;opacity:.6}
+.e-eyebrow{display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--e-teal-bright);margin-bottom:16px}
+.e-h1{font-size:42px;font-weight:700;letter-spacing:-.025em;color:#fff;line-height:1.04}
+.e-h2{font-size:27px;font-weight:700;letter-spacing:-.01em;color:#fff}
+.e-h3{font-size:17px;font-weight:600;color:var(--e-ink)}
+.e-lede{font-size:16px;color:var(--e-on-soft);line-height:1.62;max-width:640px;margin-top:14px}
+.e-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--e-teal);color:#062520;padding:14px 24px;border-radius:12px;font-size:13.5px;font-weight:600;transition:.15s}
+.e-btn:hover{background:var(--e-teal-bright);transform:translateY(-1px)}
+.e-btn.sm{padding:10px 17px;font-size:12.5px;border-radius:10px}
+.e-btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.22)}
+.e-btn.ghost:hover{background:rgba(255,255,255,.08);transform:none}
+.e-btn.gold{background:var(--e-gold);color:#3A2A06}
+.e-btn.gold:hover{background:var(--e-gold-soft)}
+.e-btn.block{width:100%}
+.e-btn.lock{background:rgba(232,180,90,.16);color:var(--e-gold);border:1px solid rgba(232,180,90,.3)}
+.e-btn.lock:hover{background:rgba(232,180,90,.24)}
+.e-card{background:var(--e-card);border-radius:22px;box-shadow:var(--e-shadow);color:var(--e-ink)}
+.e-pad{padding:30px}
+.e-grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
+/* state strips */
+.e-strip{display:flex;align-items:center;gap:18px;border-radius:18px;padding:20px 24px;margin-bottom:28px}
+.e-strip.locked{background:rgba(232,180,90,.1);border:1px solid rgba(232,180,90,.28)}
+.e-strip.ok{background:rgba(61,166,126,.12);border:1px solid rgba(61,166,126,.3)}
+.e-strip .si{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.e-strip.locked .si{background:rgba(232,180,90,.18)} .e-strip.ok .si{background:rgba(61,166,126,.2)}
+.e-strip .si svg{width:20px;height:20px;fill:none;stroke-width:2}
+.e-strip.locked .si svg{stroke:var(--e-gold)} .e-strip.ok .si svg{stroke:#7Fe0B8}
+.e-strip .sb{flex:1;min-width:0}
+.e-strip .st{font-weight:600;color:#fff;font-size:15px}
+.e-strip .ss{font-size:13px;color:var(--e-on-soft);margin-top:2px;line-height:1.45}
+.e-strip .ss b{color:#fff}
+/* white-card rows */
+.e-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--e-line)}
+.e-row:last-child{border-bottom:none}
+.e-ic{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.e-ic.ok{background:var(--e-green)} .e-ic.ok::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.e-ic.off{background:#EEF3F1;border:1.5px solid #BFD2CC} .e-ic.off::after{content:"";width:8px;height:8px;border-radius:50%;background:#BFD2CC}
+.e-row .rm{flex:1;min-width:0}
+.e-row .rt{font-size:14px;font-weight:600;color:var(--e-ink)}
+.e-row .rs{font-size:12px;color:var(--e-ink-soft);margin-top:2px}
+.e-tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:5px 11px;border-radius:999px;flex-shrink:0}
+.e-tag.ok{background:#E7F4EE;color:var(--e-green)} .e-tag.lock{background:#FBF1DD;color:#A9742A}
+.e-cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+/* dashboard tiles */
+.e-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+.e-tile{background:var(--e-card);border-radius:18px;padding:24px;color:var(--e-ink);cursor:pointer;transition:.18s;box-shadow:var(--e-shadow-sm);display:flex;flex-direction:column;gap:12px;min-height:150px}
+.e-tile:hover{transform:translateY(-3px);box-shadow:var(--e-shadow)}
+.e-tile .ti{width:44px;height:44px;border-radius:12px;background:rgba(59,183,160,.12);display:flex;align-items:center;justify-content:center}
+.e-tile .ti svg{width:21px;height:21px;stroke:var(--e-teal-deep);fill:none;stroke-width:1.7}
+.e-tile .tt{font-size:16px;font-weight:600;color:var(--e-ink)}
+.e-tile .ts{font-size:13px;color:var(--e-ink-soft);line-height:1.45;margin-top:auto}
+/* fields on white cards */
+.e-frow{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.e-frow.three{grid-template-columns:1fr 1fr 1fr} .e-frow.full{grid-template-columns:1fr}
+.e-field{display:flex;flex-direction:column;gap:8px}
+.e-field label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--e-ink-soft);font-weight:600}
+.e-field input,.e-field select,.e-field textarea{padding:14px 16px;border:1px solid var(--e-line);border-radius:12px;background:#fff;font-size:14.5px;color:var(--e-ink);transition:border-color .15s}
+.e-field input:focus,.e-field select:focus,.e-field textarea:focus{outline:none;border-color:var(--e-teal-deep)}
+.e-field input.ro{background:var(--e-card-2);color:var(--e-ink);font-weight:500}
+.e-field textarea{resize:vertical;min-height:90px}
+.e-divider{height:1px;background:var(--e-line);margin:28px 0}
+.e-seg{display:inline-flex;background:var(--e-card-2);border-radius:999px;padding:4px;gap:2px}
+.e-seg button{padding:9px 16px;border-radius:999px;font-size:12px;font-weight:500;color:var(--e-ink-soft)}
+.e-seg button.on{background:var(--e-ink);color:#fff}
+.e-alert{display:flex;gap:14px;padding:16px 20px;border-radius:14px;background:#FBF1DD;border:1px solid #F0DCB4;align-items:flex-start}
+.e-alert .ai{width:18px;height:18px;border-radius:50%;background:#C9942F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.e-alert .at{font-size:13px;font-weight:600;color:#8A6420}
+.e-alert .ab{font-size:13px;color:#7B5E2C;line-height:1.5;margin-top:3px}
+.e-foot-nav{display:flex;justify-content:space-between;align-items:center;margin-top:30px;gap:12px}
+.e-foot-nav .r{display:flex;gap:12px}
+/* member badge on catalogue */
+.e-catbar{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+.e-cat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--e-on-soft);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:500;cursor:pointer;transition:.15s}
+.e-cat:hover{color:#fff;border-color:rgba(255,255,255,.28)}
+.e-cat.on{background:#fff;color:var(--e-bg);border-color:#fff;font-weight:600}
+.e-cat .ct{margin-left:6px;font-size:11px;opacity:.6}
+.e-member{display:inline-flex;align-items:center;gap:10px;background:rgba(59,183,160,.12);border:1px solid rgba(59,183,160,.3);border-radius:999px;padding:9px 16px;font-size:12.5px;color:#8FE3CF;font-weight:500;margin-bottom:26px}
+.e-member .md{width:8px;height:8px;border-radius:50%;background:var(--e-teal-bright)}
+/* patients */
+.e-pt{display:grid;grid-template-columns:340px 1fr;gap:22px}
+.e-pt-aside{background:var(--e-card);border-radius:20px;box-shadow:var(--e-shadow);padding:22px;color:var(--e-ink);height:fit-content}
+.e-pt-search{display:flex;align-items:center;gap:10px;background:var(--e-card-2);border:1px solid var(--e-line);border-radius:12px;padding:11px 14px;margin-bottom:16px}
+.e-pt-search svg{width:16px;height:16px;stroke:var(--e-ink-soft);fill:none;stroke-width:2}
+.e-pt-search input{border:none;background:none;outline:none;font-size:14px;color:var(--e-ink);width:100%}
+.e-pt-list{display:flex;flex-direction:column;gap:4px;margin-bottom:16px}
+.e-pt-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:13px;cursor:pointer;transition:.13s;border:1px solid transparent}
+.e-pt-item:hover{background:var(--e-card-2)}
+.e-pt-item.on{background:rgba(59,183,160,.1);border-color:rgba(59,183,160,.32)}
+.e-pt-ava{width:38px;height:38px;border-radius:50%;background:var(--e-card-2);border:1px solid var(--e-line);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--e-ink-soft);flex-shrink:0}
+.e-pt-item.on .e-pt-ava{background:var(--e-teal);color:#06231F;border-color:var(--e-teal)}
+.e-pt-nm{font-size:14px;font-weight:600;color:var(--e-ink)}
+.e-pt-sb{font-size:12px;color:var(--e-ink-soft);margin-top:1px}
+.e-pt-detail{background:var(--e-card);border-radius:20px;box-shadow:var(--e-shadow);padding:34px;color:var(--e-ink)}
+.e-pt-dh{display:flex;align-items:center;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--e-line);margin-bottom:22px}
+.e-pt-dh .big{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--e-teal),var(--e-teal-deep));display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;color:#06231F}
+.e-pt-dh h3{font-family:var(--sans);font-size:24px;font-weight:700;color:var(--e-ink);letter-spacing:-.01em}
+.e-pt-dh .sub{font-size:13px;color:var(--e-ink-soft);margin-top:3px}
+.e-pt-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px 28px;margin-bottom:24px}
+.e-pt-f label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--e-ink-soft);font-weight:600;display:block;margin-bottom:5px}
+.e-pt-f .v{font-size:14.5px;font-weight:500;color:var(--e-ink)}
+.e-pt-sec{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--e-ink-soft);margin:24px 0 12px}
+.e-allergies{display:flex;flex-wrap:wrap;gap:8px}
+.e-allergy{font-size:12px;font-weight:500;color:#B23B3B;background:#FBEEEE;border:1px solid #F0D6D6;border-radius:999px;padding:6px 13px}
+.e-allergy.none{color:var(--e-ink-soft);background:var(--e-card-2);border-color:var(--e-line)}
+.e-rxrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--e-line)}
+.e-rxrow:last-child{border-bottom:none}
+.e-rxrow .rd{width:8px;height:8px;border-radius:50%;background:var(--e-green);flex-shrink:0}
+.e-rxrow .rt{font-size:13.5px;font-weight:500;color:var(--e-ink)} .e-rxrow .rsub{font-size:12px;color:var(--e-ink-soft);margin-top:1px}
+.e-rxrow .rtime{margin-left:auto;font-size:12px;color:var(--e-ink-soft)}
+.e-empty{text-align:center;padding:30px;color:var(--e-ink-soft);font-size:14px}
+/* note editor */
+.e-note-banner{display:flex;align-items:center;gap:14px;background:var(--e-card-2);border:1px solid var(--e-line);border-radius:14px;padding:16px 20px;margin-bottom:24px}
+.e-note-banner .nb-ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--e-teal),var(--e-teal-deep));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#06231F}
+.e-note-banner .nb-t{font-size:14px;font-weight:600;color:var(--e-ink)} .e-note-banner .nb-s{font-size:12px;color:var(--e-ink-soft)}
+/* order / review */
+.e-order{background:var(--e-card);border-radius:20px;padding:32px;box-shadow:var(--e-shadow);color:var(--e-ink);margin-bottom:20px}
+.e-order h3{font-family:var(--sans);font-size:20px;font-weight:700;margin-bottom:20px;color:var(--e-ink)}
+.e-ogrid{display:grid;grid-template-columns:1fr 1fr;gap:22px 34px}
+.e-od label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--e-ink-soft);font-weight:600;display:block;margin-bottom:5px}
+.e-od .v{font-size:14.5px;font-weight:500;color:var(--e-ink)}
+/* EPCS 2FA card */
+.e-epcs{background:var(--e-bg-2);border:1px solid rgba(95,208,188,.3);border-radius:20px;padding:32px;color:var(--e-on);margin-bottom:20px;position:relative}
+.e-epcs-badge{display:inline-flex;align-items:center;gap:8px;background:var(--e-teal);color:#06231F;padding:7px 14px;border-radius:999px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:16px}
+.e-epcs h3{color:#fff;font-size:22px;font-weight:700;margin-bottom:8px;font-family:var(--sans)}
+.e-epcs p{font-size:14px;color:var(--e-on-soft);line-height:1.55;max-width:560px}
+.e-epcs-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;margin-top:24px}
+.e-epcs-list{display:flex;flex-direction:column;gap:2px}
+.e-erow{display:grid;grid-template-columns:22px 1fr auto;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);align-items:center}
+.e-erow:last-child{border-bottom:none}
+.e-echk{width:20px;height:20px;border-radius:50%;background:var(--e-green);display:flex;align-items:center;justify-content:center}
+.e-echk::after{content:"";width:8px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.e-erow.pending .e-echk{background:transparent;border:1.5px solid var(--e-on-mute)} .e-erow.pending .e-echk::after{display:none}
+.e-ert{font-size:14px;font-weight:500;color:#fff} .e-erm{font-size:11px;color:var(--e-on-soft);margin-top:2px;letter-spacing:.02em}
+.e-ertime{font-size:11px;color:var(--e-on-soft);letter-spacing:.03em}
+.e-bio{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:26px;text-align:center}
+.e-bio-phone{width:104px;height:178px;border:2px solid var(--e-on);border-radius:20px;margin:0 auto 16px;position:relative;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.03)}
+.e-bio-phone::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:34px;height:4px;background:var(--e-on);border-radius:2px}
+.e-ring{width:58px;height:58px;border-radius:50%;border:3px solid var(--e-teal-bright);position:relative;animation:pulseW 1.6s ease-in-out infinite}
+.e-ring::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:var(--e-teal-bright)}
+.e-bio-t{font-size:15px;font-weight:600;color:#fff;margin-bottom:5px} .e-bio-s{font-size:12px;color:var(--e-on-soft)}
+/* send options */
+.e-send{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.e-sendopt{display:flex;align-items:center;gap:14px;padding:18px 20px;background:var(--e-card);border:1px solid var(--e-line);border-radius:16px;cursor:pointer;transition:.15s;color:var(--e-ink)}
+.e-sendopt:hover{border-color:var(--e-teal)}
+.e-sendopt.on{background:var(--e-card-2);border-color:var(--e-teal)}
+.e-sendopt .rad{width:20px;height:20px;border-radius:50%;border:1.5px solid #BFD2CC;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.e-sendopt.on .rad{border-color:var(--e-teal-deep);background:var(--e-teal-deep)}
+.e-sendopt.on .rad::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.e-sendopt .si2{width:36px;height:36px;border-radius:10px;background:var(--e-card-2);display:flex;align-items:center;justify-content:center}
+.e-sendopt .si2 svg{width:18px;height:18px;stroke:var(--e-ink);fill:none;stroke-width:1.6}
+.e-sendopt .sl{font-size:14px;font-weight:600;color:var(--e-ink)} .e-sendopt .ssub{font-size:12px;color:var(--e-ink-soft);margin-top:2px}
+.e-sendopt .sr{margin-left:auto;font-family:var(--serif);font-size:20px;font-weight:600;color:var(--e-ink)}
+.e-attest2{display:flex;gap:10px;align-items:flex-start;background:#FBEEEE;border:1px solid #F0D6D6;border-radius:14px;padding:16px 20px;margin-top:22px;font-size:13px;color:#7B3030;line-height:1.5;cursor:pointer}
+.e-attest2 input{margin-top:2px;accent-color:var(--e-red);width:17px;height:17px;flex-shrink:0}
+/* success */
+.e-success{max-width:680px;margin:50px auto;text-align:center}
+.e-success .sck{width:84px;height:84px;border-radius:50%;background:var(--e-teal);margin:0 auto 28px;display:flex;align-items:center;justify-content:center}
+.e-success .sck svg{width:36px;height:36px;stroke:#06231F;fill:none;stroke-width:2.6}
+.e-receipt{background:var(--e-card);border-radius:20px;padding:30px;text-align:left;box-shadow:var(--e-shadow);color:var(--e-ink);margin-bottom:24px}
+.e-receipt .rg{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+.e-mono{font-family:var(--mono);font-size:13px}
+/* EPCS flow */
+.e-plan{background:linear-gradient(150deg,#0B312C,#0A2723);border:1px solid rgba(95,208,188,.22);border-radius:22px;padding:34px;margin-bottom:22px}
+.e-plan .pe{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--e-teal-bright);font-weight:600;margin-bottom:12px}
+.e-plan .pp{font-size:52px;font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1} .e-plan .pp span{font-size:16px;color:var(--e-on-soft);font-weight:400}
+.e-feats{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.e-feat{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--e-on);line-height:1.4}
+.e-feat .fk{width:20px;height:20px;border-radius:50%;background:rgba(95,208,188,.18);flex-shrink:0;position:relative;margin-top:1px}
+.e-feat .fk::after{content:"";position:absolute;top:7px;left:6px;width:7px;height:4px;border-left:2px solid var(--e-teal-bright);border-bottom:2px solid var(--e-teal-bright);transform:rotate(-45deg)}
+.e-boundary{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:22px 24px;font-size:13.5px;color:var(--e-on-soft);line-height:1.6;margin-bottom:22px}
+.e-boundary .bh{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;font-weight:600;margin-bottom:8px}
+.e-boundary .bh svg{width:14px;height:14px;stroke:var(--e-teal-bright);fill:none;stroke-width:2}
+.e-boundary b{color:#fff;font-weight:600}
+.e-paynote{font-size:12px;color:var(--e-ink-soft);margin-top:16px;text-align:center}
+.e-prog{display:flex;gap:8px;margin-bottom:36px}
+.e-prog .pb{flex:1;height:4px;border-radius:999px;background:rgba(255,255,255,.12)}
+.e-prog .pb.done{background:var(--e-teal)} .e-prog .pb.now{background:var(--e-teal);opacity:.5}
+.e-vstate{display:flex;align-items:center;gap:14px;background:var(--e-card-2);border-radius:14px;padding:18px 20px;color:var(--e-ink)}
+.e-vspin{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--e-line);border-top-color:var(--e-teal-deep);animation:spin .8s linear infinite;flex-shrink:0}
+.e-vok{width:22px;height:22px;border-radius:50%;background:var(--e-green);position:relative;flex-shrink:0}
+.e-vok::after{content:"";position:absolute;top:7px;left:6px;width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.e-cred{display:flex;align-items:center;gap:14px;background:var(--e-card-2);border:1px solid var(--e-line);border-radius:14px;padding:18px 20px;color:var(--e-ink)}
+.e-cred .ck{width:26px;height:26px;border-radius:50%;background:var(--e-green);position:relative;flex-shrink:0}
+.e-cred .ck::after{content:"";position:absolute;top:9px;left:7px;width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.e-cred .cspin{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--e-line);border-top-color:var(--e-teal-deep);animation:spin .8s linear infinite;flex-shrink:0}
+.e-cred .cn{font-weight:600;font-size:16px;color:var(--e-ink)} .e-cred .cm{font-size:12px;color:var(--e-ink-soft);margin-top:3px}
+.e-active{background:rgba(61,166,126,.12);border:1px solid rgba(61,166,126,.32);border-radius:22px;padding:34px;margin-bottom:22px}
+.e-active .ah{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;color:#fff;margin-bottom:18px;letter-spacing:-.01em}
+.e-active .ah .bk{width:30px;height:30px;border-radius:50%;background:var(--e-green);position:relative;flex-shrink:0}
+.e-active .ah .bk::after{content:"";position:absolute;top:10px;left:8px;width:11px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg)}
+.e-arow{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:14px;color:var(--e-on)}
+.e-arow .rk{width:20px;height:20px;border-radius:50%;background:var(--e-green);position:relative;flex-shrink:0}
+.e-arow .rk::after{content:"";position:absolute;top:7px;left:6px;width:7px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.e-bannerok{display:flex;align-items:center;gap:12px;background:var(--e-green);color:#fff;border-radius:14px;padding:16px 22px;margin-bottom:22px;font-weight:500;font-size:15px}
+.e-bannerok .bk2{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.22);position:relative;flex-shrink:0}
+.e-bannerok .bk2::after{content:"";position:absolute;top:8px;left:7px;width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.e-idcard{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:44px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.e-idc{width:170px;height:108px;background:#fff;border-radius:12px;box-shadow:var(--e-shadow-sm);display:flex;gap:12px;padding:16px}
+.e-idc .ph{width:44px;height:56px;border-radius:6px;background:var(--e-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.e-idc .ph svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.5}
+.e-idc .ln{flex:1;display:flex;flex-direction:column;gap:7px;padding-top:4px}
+.e-idc .ln span{height:6px;border-radius:3px;background:var(--e-line)}
+/* modals (shared) */
+.e-scrim{position:fixed;inset:0;background:rgba(6,25,22,.62);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:1000;padding:24px}
+.e-modal{background:#fff;border-radius:26px;max-width:500px;width:100%;padding:44px;box-shadow:var(--e-shadow);position:relative;color:var(--e-ink);animation:rise .25s ease}
+.e-modal-x{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;background:var(--e-card-2);display:flex;align-items:center;justify-content:center;font-size:19px;color:var(--e-ink-soft);cursor:pointer}
+.e-gatebadge{display:inline-flex;align-items:center;gap:8px;background:#FBF1DD;color:#A9742A;padding:7px 14px;border-radius:999px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:14px}
+.e-gatebadge svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2}
+.e-modal h2{font-size:23px;font-weight:700;color:var(--e-ink);margin:0 0 12px;font-family:var(--sans)}
+.e-modal .mb{font-size:14px;color:var(--e-ink-soft);line-height:1.55;margin-bottom:20px}
+.e-modal-boundary{background:var(--e-card-2);border-radius:14px;padding:18px 20px;font-size:13px;color:var(--e-ink-soft);line-height:1.55;margin-bottom:20px}
+.e-modal-boundary .bh{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--e-ink);font-weight:700;margin-bottom:7px}
+.e-modal-boundary .bh svg{width:13px;height:13px;stroke:var(--e-teal-deep);fill:none;stroke-width:2.2}
+.e-modal-bio{background:var(--e-card-2);border-radius:18px;padding:32px;text-align:center;color:var(--e-ink)}
+.e-modal-bio .e-bio-phone{border-color:var(--e-ink)} .e-modal-bio .e-ring{border-color:var(--e-teal-deep)} .e-modal-bio .e-ring::after{background:var(--e-teal-deep)}
+/* HRT product card overrides inside teal tool */
+.enavvi .grid{margin-top:4px}
+/* ===== pharmacy routing picker ===== */
+.rx-pharm-mode{display:flex;gap:8px;margin-bottom:16px}
+.rx-pharm-mode button{flex:1;padding:11px 12px;border:1px solid var(--e-line);border-radius:12px;background:#fff;font-size:12.5px;font-weight:600;color:var(--e-ink-soft);cursor:pointer;transition:.15s;text-align:center;line-height:1.3}
+.rx-pharm-mode button:hover{border-color:var(--e-teal)}
+.rx-pharm-mode button.on{background:var(--e-ink);color:#fff;border-color:var(--e-ink)}
+.rx-pharm-mode button .sm{display:block;font-size:10.5px;font-weight:500;opacity:.7;margin-top:2px}
+.rx-pharm-hrt{display:flex;align-items:flex-start;gap:14px;background:rgba(59,183,160,.1);border:1px solid rgba(42,140,123,.3);border-radius:16px;padding:18px 20px}
+.rx-pharm-hrt .hlogo{width:44px;height:44px;border-radius:12px;background:var(--e-teal-deep);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--serif);font-weight:600;font-size:13px;line-height:1;text-align:center}
+.rx-pharm-hrt .ht{font-size:15px;font-weight:700;color:var(--e-ink)}
+.rx-pharm-hrt .hs{font-size:12.5px;color:var(--e-ink-soft);margin-top:3px;line-height:1.5}
+.rx-pharm-hrt .hbadge{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--e-teal-deep);background:rgba(59,183,160,.16);padding:4px 9px;border-radius:999px;margin-top:8px}
+.rx-pharm-search{position:relative}
+.rx-pharm-searchbar{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--e-line);border-radius:12px;padding:12px 14px}
+.rx-pharm-searchbar svg{width:17px;height:17px;stroke:var(--e-ink-soft);fill:none;stroke-width:2;flex-shrink:0}
+.rx-pharm-searchbar input{border:none;background:none;outline:none;font-size:14px;color:var(--e-ink);width:100%}
+.rx-pharm-results{margin-top:8px;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto}
+.rx-pharm-result{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--e-line);border-radius:12px;cursor:pointer;transition:.13s;background:#fff}
+.rx-pharm-result:hover{border-color:var(--e-teal)}
+.rx-pharm-result.on{background:var(--e-card-2);border-color:var(--e-teal-deep);box-shadow:inset 0 0 0 1px var(--e-teal-deep)}
+.rx-pharm-result .rp-ic{width:34px;height:34px;border-radius:9px;background:var(--e-card-2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rx-pharm-result .rp-ic svg{width:17px;height:17px;stroke:var(--e-ink-soft);fill:none;stroke-width:1.7}
+.rx-pharm-result .rp-nm{font-size:14px;font-weight:600;color:var(--e-ink)}
+.rx-pharm-result .rp-sub{font-size:12px;color:var(--e-ink-soft);margin-top:2px}
+.rx-pharm-result .rp-check{margin-left:auto;width:20px;height:20px;border-radius:50%;border:1.5px solid #BFD2CC;flex-shrink:0}
+.rx-pharm-result.on .rp-check{border-color:var(--e-teal-deep);background:var(--e-teal-deep);position:relative}
+.rx-pharm-result.on .rp-check::after{content:"";position:absolute;top:6px;left:5px;width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.rx-pharm-empty{font-size:13px;color:var(--e-ink-soft);text-align:center;padding:22px 14px;background:var(--e-card-2);border-radius:12px;border:1px dashed var(--e-line)}
+.rx-pharm-selected{display:flex;align-items:center;gap:12px;background:var(--e-card-2);border:1px solid var(--e-teal-deep);border-radius:12px;padding:13px 15px;margin-top:12px}
+.rx-pharm-selected .ps-nm{font-size:14px;font-weight:600;color:var(--e-ink)}
+.rx-pharm-selected .ps-sub{font-size:12px;color:var(--e-ink-soft);margin-top:2px}
+.rx-pharm-selected .ps-tag{margin-left:auto;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--e-teal-deep);background:rgba(59,183,160,.16);padding:5px 11px;border-radius:999px;flex-shrink:0}
+.enavvi .cat-strip{display:none}
+/* responsive */
+@media(max-width:1000px){
+  .hrt-hero{grid-template-columns:1fr} .hero-side{display:none}
+  .feat-head{grid-template-columns:1fr} .feat-grid{grid-template-columns:1fr}
+  .apply-section{grid-template-columns:1fr} .hrt-h1{font-size:60px} .feat-h2{font-size:42px}
+  .e-grid2{grid-template-columns:1fr} .e-tiles{grid-template-columns:1fr} .e-pt{grid-template-columns:1fr}
+  .e-epcs-grid{grid-template-columns:1fr} .e-ogrid{grid-template-columns:1fr} .e-pt-grid{grid-template-columns:1fr 1fr}
+  .e-nav{display:none} .e-main{padding:32px 20px 120px} .hrt-wrap{padding:0 24px}
+}
+
+  /* ===== HRT product cards (reused, render on white) ===== */
+  .cat-strip{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+  .cat-chip{padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;transition:all .15s}
+  .cat-chip:hover{border-color:var(--ink)}
+  .cat-chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .cat-chip .count{margin-left:6px;font-size:11px;color:var(--gray-mute)}
+  .cat-chip.active .count{color:rgba(255,255,255,.55)}
+
+  /* ────────────── PRODUCT CARDS ────────────── */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .pcard{background:#fff;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-card);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+  .pcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-pop)}
+  .pcard-image{background:var(--cream-deep);height:320px;position:relative;display:flex;align-items:center;justify-content:center;padding:44px 40px 56px;overflow:visible}
+  .pcard-image.teal{background:linear-gradient(180deg,#EFE7D6 0%,#E5DBC5 100%)}
+  .pcard-tags{position:absolute;top:20px;left:20px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 40px);z-index:2}
+  .ptag{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--gray)}
+  .ptag.bio{color:var(--ink)}
+  .ptag.controlled{background:var(--red-bg);color:var(--red);border-color:#E8C5C5}
+  /* === PRODUCT PACKAGING — modeled on HRT Club's actual product photography === */
+  /* Default: teal square box (testosterone gel boxes) */
+  .pcard-pkg{width:160px;height:160px;background:linear-gradient(155deg,var(--teal) 0%,var(--teal-deep) 100%);border-radius:6px;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(91,168,162,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+
+  /* White + teal bottom bottle (estradiol tablets, progesterone) */
+  .pcard-pkg.bottle-teal{width:110px;height:170px;background:linear-gradient(180deg,#fff 0%,#fff 42%,var(--teal) 42%,var(--teal-deep) 100%);border-radius:10px 10px 6px 6px;box-shadow:0 14px 36px rgba(0,0,0,.10);position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:54px}
+  .pcard-pkg.bottle-teal::before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:48px;height:14px;background:#F5F5F0;border-radius:5px 5px 0 0;border:1px solid #E0DED5;border-bottom:none}
+
+  /* White + dusty-blue bottom bottle (Prometrium / progesterone) */
+  .pcard-pkg.bottle-blue{width:110px;height:170px;background:linear-gradient(180deg,#fff 0%,#fff 42%,#8FA0B8 42%,#6C8198 100%);border-radius:10px 10px 6px 6px;box-shadow:0 14px 36px rgba(0,0,0,.10);position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:54px}
+  .pcard-pkg.bottle-blue::before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:48px;height:14px;background:#F5F5F0;border-radius:5px 5px 0 0;border:1px solid #E0DED5;border-bottom:none}
+
+  /* Dark-blue pump bottle (AndroGel 1.62%) */
+  .pcard-pkg.bottle-androgel{width:100px;height:180px;background:linear-gradient(180deg,#fff 0%,#fff 18%,#2F4D78 18%,#1E3559 100%);border-radius:10px 10px 12px 12px;box-shadow:0 14px 36px rgba(15,30,60,.22);position:relative}
+  .pcard-pkg.bottle-androgel::before{content:"";position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:28px;height:30px;background:#fff;border-radius:6px 6px 2px 2px;border:1px solid #E0DED5}
+  .pcard-pkg.bottle-androgel::after{content:"";position:absolute;top:-32px;left:50%;transform:translate(-50%,0);width:18px;height:12px;background:#fff;border-radius:3px;border:1px solid #E0DED5}
+
+  /* White pump pair (Testosterone Gel 2-pack pumps) */
+  .pcard-pkg-pair{display:flex;gap:14px;align-items:flex-end}
+  .pcard-pkg.pump-white{width:78px;height:160px;background:#fff;border-radius:8px 8px 12px 12px;box-shadow:0 12px 28px rgba(0,0,0,.10);border:1px solid #EFEBE0;position:relative;display:flex;align-items:center;justify-content:center}
+  .pcard-pkg.pump-white::before{content:"";position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:22px;height:26px;background:#fff;border-radius:4px 4px 2px 2px;border:1px solid #E0DED5}
+  .pcard-pkg.pump-white::after{content:"";position:absolute;top:-26px;left:50%;transform:translate(-50%,0);width:14px;height:10px;background:#fff;border-radius:2px;border:1px solid #E0DED5}
+
+  /* Cream tube with teal body (Estradiol Vaginal Cream) */
+  .pcard-pkg.tube{width:90px;height:200px;background:linear-gradient(180deg,#fff 0%,#fff 22%,var(--teal) 22%,var(--teal-deep) 100%);border-radius:50% 50% 8px 8px / 14% 14% 8px 8px;box-shadow:0 14px 36px rgba(91,168,162,.24);position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:30px}
+  .pcard-pkg.tube::before{content:"";position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);width:30px;height:12px;background:#E8E2D2;border-radius:2px}
+
+  /* White + teal sachet (Divigel-style single dose) */
+  .pcard-pkg.sachet-teal{width:90px;height:180px;background:linear-gradient(180deg,#fff 0%,#fff 35%,var(--teal) 35%,var(--teal-deep) 100%);border-radius:4px;box-shadow:0 12px 32px rgba(91,168,162,.24);display:flex;align-items:flex-end;justify-content:center;padding-bottom:50px;position:relative}
+  .pcard-pkg.sachet-teal::before,.pcard-pkg.sachet-teal::after{content:"";position:absolute;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,transparent 0,transparent 3px,#D6CFC0 3px,#D6CFC0 5px)}
+  .pcard-pkg.sachet-teal::before{top:0}
+  .pcard-pkg.sachet-teal::after{bottom:0}
+
+  /* Teal patch pouch (Estradiol Patch) */
+  .pcard-pkg.patch{width:130px;height:170px;background:linear-gradient(155deg,var(--teal) 0%,var(--teal-deep) 100%);border-radius:8px;box-shadow:0 14px 36px rgba(91,168,162,.28);display:flex;align-items:center;justify-content:center;position:relative}
+  .pcard-pkg.patch::before{content:"";position:absolute;top:8px;left:8px;right:8px;height:1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0,rgba(255,255,255,.5) 3px,transparent 3px,transparent 6px)}
+
+  /* Amber vial with grey cap + dark blue label (Testosterone Cypionate) */
+  .pcard-pkg.vial{width:78px;height:140px;background:linear-gradient(180deg,#B89968 0%,#B89968 16%,#fff 16%,#fff 30%,#2F4D78 30%,#1E3559 78%,#fff 78%,#fff 100%);border-radius:8px 8px 4px 4px;box-shadow:0 14px 32px rgba(0,0,0,.18);position:relative}
+  .pcard-pkg.vial::before{content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:48px;height:18px;background:linear-gradient(180deg,#C8C2B0 0%,#A89F8D 100%);border-radius:6px 6px 2px 2px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+
+  /* Generic teal HRT Club box, smaller (for trial-size testosterone packets) */
+  .pcard-pkg.box-teal{width:170px;height:140px;background:linear-gradient(155deg,var(--teal) 0%,var(--teal-deep) 100%);border-radius:6px;box-shadow:0 16px 40px rgba(91,168,162,.32);display:flex;align-items:center;justify-content:center}
+
+  /* Pregnyl-style FDA carton (cream white) */
+  .pcard-pkg.box-tan{width:150px;height:170px;background:linear-gradient(155deg,#F8F4E8 0%,#E8E0CA 100%);border:1px solid #D6CFC0;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.10);display:flex;align-items:flex-start;justify-content:center;padding-top:18px;position:relative}
+  .pcard-pkg.box-tan::after{content:"Rx";position:absolute;bottom:14px;right:16px;font-family:var(--serif);font-size:11px;color:var(--gray);font-weight:600}
+
+  /* Follistim-style orange box */
+  .pcard-pkg.box-orange{width:170px;height:140px;background:linear-gradient(155deg,#D9A464 0%,#B07F44 100%);border-radius:6px;box-shadow:0 14px 36px rgba(176,127,68,.30);display:flex;align-items:center;justify-content:center}
+
+  /* Contraceptive pack — flat teal */
+  .pcard-pkg.pack{width:180px;height:130px;background:linear-gradient(155deg,var(--teal) 0%,var(--teal-deep) 100%);border-radius:8px;box-shadow:0 14px 36px rgba(91,168,162,.28);display:flex;align-items:center;justify-content:center;position:relative}
+  .pcard-pkg.pack::before{content:"";position:absolute;top:14px;left:14px;width:42px;height:1px;background:rgba(255,255,255,.4)}
+
+  /* HRT Club brand mark, sized to fit any package */
+  .pkg-logo{font-family:var(--serif);color:#fff;text-align:center;line-height:1;letter-spacing:.02em}
+  .pkg-logo .t{font-size:7px;letter-spacing:.22em;display:block;padding-bottom:2px;border-bottom:1px solid rgba(255,255,255,.7);font-weight:500}
+  .pkg-logo .m{font-size:16px;font-weight:600;display:block;padding:3px 0}
+  .pkg-logo .b{font-size:7px;letter-spacing:.22em;display:block;padding-top:2px;border-top:1px solid rgba(255,255,255,.7);font-weight:500}
+  .pkg-logo.dark{color:var(--ink)}
+  .pkg-logo.dark .t{border-bottom-color:rgba(10,10,10,.4)}
+  .pkg-logo.dark .b{border-top-color:rgba(10,10,10,.4)}
+  .pkg-logo.tiny .m{font-size:11px}
+  .pkg-logo.tiny .t,.pkg-logo.tiny .b{font-size:5px}
+
+  .save-pill{position:absolute;left:24px;bottom:18px;background:var(--dusty);color:var(--ink);padding:9px 18px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.02em;box-shadow:0 4px 12px rgba(168,181,197,.4);z-index:2}
+
+  .pcard-body{padding:36px 28px 28px;display:flex;flex-direction:column;gap:14px;flex:1}
+  .pcard-title{font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.18;letter-spacing:-.005em;color:var(--ink)}
+  .pcard-title sup{font-size:12px}
+  .pcard-strengths{display:flex;flex-wrap:wrap;gap:6px}
+  .strength{padding:5px 11px;background:var(--cream);border-radius:999px;font-size:11px;color:var(--gray);font-weight:500}
+  .pcard-indication{font-size:13px;color:var(--gray);line-height:1.45;padding-top:14px;border-top:1px solid var(--line-soft);min-height:70px}
+  .pcard-pricing{padding-top:14px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:baseline}
+  .price-strike{font-size:12px;color:var(--gray-mute);text-decoration:line-through;letter-spacing:.02em}
+  .save-amt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-ok);font-weight:600}
+  .pcard-price{display:flex;align-items:baseline;gap:6px;margin-top:6px}
+  .pcard-price .big{font-family:var(--serif);font-size:34px;font-weight:500;color:var(--ink);line-height:1}
+  .pcard-price .unit{font-size:13px;color:var(--gray)}
+  .pcard-cta{background:var(--ink);color:#fff;border-radius:999px;padding:14px 24px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;text-align:center;margin-top:8px;transition:transform .15s,opacity .15s}
+  .pcard-cta:hover{transform:translateY(-1px);opacity:.92}
+  .ptag.controlled.locked{display:inline-flex;align-items:center;gap:5px}
+  .pcard-cta.locked{background:var(--warm);color:#8A6A2C}
+  .pcard-cta.locked:hover{opacity:.9}
+  .pcard.is-locked .pcard-image{filter:saturate(.55)}
+  /* write prescription layout */
+  .rx-step{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .rx-stepnum{width:26px;height:26px;border-radius:50%;background:var(--e-teal-deep);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .rx-steptitle{font-size:15px;font-weight:600;color:var(--e-ink)}
+  .rx-stepsub{font-size:12px;color:var(--e-ink-soft);margin-top:1px}
+  .rx-divider{height:1px;background:var(--e-line);margin:28px 0}
+  .rx-selected{display:flex;align-items:center;gap:14px;background:var(--e-card-2);border:1px solid var(--e-line);border-radius:14px;padding:14px 16px;margin-top:18px}
+  .rx-selected .rx-ava{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+  .rx-selected .rx-t{font-size:15px;font-weight:600;color:var(--e-ink)}
+  .rx-selected .rx-s{font-size:12.5px;color:var(--e-ink-soft);margin-top:2px}
+  .rx-cii{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.04em;color:#A9742A;background:#FBF1DD;border-radius:999px;padding:6px 12px;flex-shrink:0;white-space:nowrap}
+  .rx-empty{margin-top:16px;font-size:13px;color:var(--e-ink-soft);background:var(--e-card-2);border:1px dashed var(--e-line);border-radius:12px;padding:14px 16px}
+  .rx-empty a{color:var(--e-teal-deep);cursor:pointer;font-weight:600}
+  /* add-medication row */
+  .rx-add{display:flex;gap:14px;align-items:flex-end;background:var(--e-card-2);border:1px solid var(--e-line);border-radius:14px;padding:16px 18px}
+  .rx-add .e-frow{margin:0;display:block}
+  .rx-add #addDrugBtn{flex-shrink:0;white-space:nowrap;align-self:flex-end}
+  .rx-empty.first{margin-top:20px;text-align:center}
+  /* per-medication tabs */
+  .rx-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 14px}
+  .rx-tab{display:inline-flex;align-items:center;gap:9px;background:var(--e-card-2);border:1px solid var(--e-line);border-radius:999px;padding:9px 10px 9px 11px;font-size:13px;font-weight:600;color:var(--e-ink-soft);cursor:pointer;max-width:270px}
+  .rx-tab.on{background:var(--e-teal-deep);border-color:var(--e-teal-deep);color:#fff}
+  .rx-tab-num{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;border-radius:50%;background:var(--e-teal-deep);color:#fff;font-size:10.5px;font-weight:700;flex-shrink:0}
+  .rx-tab.on .rx-tab-num{background:#fff;color:var(--e-teal-deep)}
+  .rx-tab-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rx-tab-cii{font-size:10px;font-weight:700;letter-spacing:.03em;color:#A9742A;background:#FBF1DD;border-radius:999px;padding:2px 7px;flex-shrink:0}
+  .rx-tab.on .rx-tab-cii{background:rgba(255,255,255,.92)}
+  .rx-tab-x{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-size:15px;line-height:1;color:var(--e-ink-soft);flex-shrink:0}
+  .rx-tab-x:hover{background:rgba(0,0,0,.12);color:#D9534F}
+  .rx-tab.on .rx-tab-x{color:rgba(255,255,255,.85)}
+  .rx-tab.on .rx-tab-x:hover{background:rgba(255,255,255,.25);color:#fff}
+  .rx-tabpanel{border:1px solid var(--e-line);border-radius:14px;padding:20px 18px 6px;background:var(--e-card)}
+  .rx-line-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--e-line)}
+  .rx-line-head .rx-ava{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+  .rx-line-head .rx-t{font-size:15px;font-weight:600;color:var(--e-ink)}
+  .rx-line-head .rx-s{font-size:12.5px;color:var(--e-ink-soft);margin-top:2px}
+  .rx-line-cii{font-size:11px;font-weight:700;letter-spacing:.04em;color:#A9742A;background:#FBF1DD;border-radius:999px;padding:6px 12px;flex-shrink:0;white-space:nowrap}
+  .rx-line-rm{background:none;border:1px solid var(--e-line);color:var(--e-ink-soft);border-radius:9px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;gap:5px}
+  .rx-line-rm:hover{border-color:#D9534F;color:#D9534F}
+  .rx-summary{font-size:12.5px;color:var(--e-ink-soft);margin:2px 0 0}
+  .rx-summary b{color:var(--e-ink);font-weight:600}
+  .rx-addmore{margin-top:8px;font-size:12px;color:var(--e-ink-soft)}
+</style>
+</head>
+<body>
+<!-- ============================ SURFACE 2 · HAND-OFF ============================ -->
+<div class="surface on enavvi" id="handoffSurface">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;z-index:1">
+    <div style="max-width:560px;text-align:center">
+      <div style="display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:34px">
+        <span style="font-family:var(--serif);font-size:22px;font-weight:600;color:var(--e-on-soft)">The HRT Club</span>
+        <span style="color:var(--e-on-mute);font-size:22px">&rarr;</span>
+        <span style="display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:#fff"><span class="dotmark" style="width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--e-teal-bright),var(--e-teal-deep));display:flex;align-items:center;justify-content:center;font-size:16px;color:#06231F;font-weight:800">e</span>eNavvi</span>
+      </div>
+      <h1 class="e-h1" style="font-size:38px">You're leaving The HRT Club.</h1>
+      <p class="e-lede" style="margin:18px auto 28px">The prescribing tool is operated by <b style="color:#fff">eNavvi</b>, an independent platform. The HRT Club doesn't process prescriptions or collect payment for EPCS &mdash; you'll prescribe, sign, and (if you choose) activate EPCS directly with eNavvi.</p>
+      <div style="display:inline-flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:34px">
+        <span class="e-member" style="margin:0"><span class="md"></span> Drummond-certified EPCS</span>
+        <span class="e-member" style="margin:0"><span class="md"></span> Surescripts Network Alliance</span>
+        <span class="e-member" style="margin:0"><span class="md"></span> SOC 2 Type II</span>
+      </div>
+      <div><button class="e-btn" style="padding:16px 30px" onclick="enterTool()">Continue to eNavvi &rarr;</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ SURFACE 3 · eNavvi WORKSPACE ============================ -->
+<div class="surface enavvi" id="toolSurface" style="display:none">
+  <div class="e-top">
+    <div class="e-top-inner">
+      <div class="e-brand"><span class="dotmark">e</span>eNavvi<span class="for">for The HRT Club</span></div>
+      <nav class="e-nav" id="eNav">
+        <a onclick="go('dashboard')">Dashboard</a>
+        <a onclick="go('write')">Prescription</a>
+        <a onclick="go('patients')">Patients</a>
+        <a onclick="goEpcs()">EPCS</a>
+      </nav>
+      <div class="e-right">
+        <span class="e-chip locked" id="eChip" onclick="goEpcs()"><span class="d"></span><span id="eChipTxt">EPCS off</span></span>
+        <div class="e-me"><span class="e-me-name">Dr. Maya Ellison</span><span class="e-ava">ME</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="e-main">
+
+    <!-- IAL2 -->
+    <div class="e-view" id="vIal2">
+      <span class="e-eyebrow">eNavvi identity verification</span>
+      <h1 class="e-h1">Verify your identity</h1>
+      <p class="e-lede">Before you prescribe through eNavvi, we confirm your identity to IAL2 &mdash; a government ID match plus a biometric selfie. One time, on your first sign-in.</p>
+      <div class="e-grid2" style="margin-top:30px;align-items:start">
+        <div class="e-card e-pad">
+          <div class="e-idcard"><div class="e-idc"><div class="ph"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3"/><path d="M5 20c0-3.3 3.1-5 7-5s7 1.7 7 5"/></svg></div><div class="ln"><span style="width:80%"></span><span style="width:60%"></span><span style="width:70%"></span><span style="width:45%"></span></div></div></div>
+          <div id="ial2State"><button class="e-btn block" onclick="startIal()">Start identity verification</button></div>
+        </div>
+        <div class="e-card e-pad">
+          <div class="e-cardhead"><h3 class="e-h3">What we check</h3></div>
+          <div class="e-row"><span class="e-ic off"></span><div class="rm"><div class="rt">Government-issued photo ID</div><div class="rs">Driver's license or passport</div></div></div>
+          <div class="e-row"><span class="e-ic off"></span><div class="rm"><div class="rt">Biometric selfie</div><div class="rs">Liveness match to your ID</div></div></div>
+          <div class="e-row"><span class="e-ic ok"></span><div class="rm"><div class="rt">NPI &amp; state license</div><div class="rs">Maya Ellison, MD &middot; NPI 1748293154 &middot; TX</div></div></div>
+          <p style="font-size:12px;color:var(--e-ink-soft);margin-top:14px;line-height:1.5">IAL2 per DEA 21 CFR Part 1311 &mdash; government ID + biometric selfie liveness. No AAMVA or SSN check for this step.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="e-view" id="vDashboard">
+      <span class="e-eyebrow">The HRT Club workspace</span>
+      <h1 class="e-h1">Welcome, Dr. Ellison.</h1>
+      <p class="e-lede">Your prescribing workspace for The HRT Club. The tool is free for non-controlled substances.</p>
+      <div class="e-grid2" style="margin-top:32px;align-items:start">
+        <div class="e-card e-pad">
+          <div class="e-cardhead"><h3 class="e-h3">Account &amp; credentials</h3></div>
+          <div class="e-row"><span class="e-ic ok"></span><div class="rm"><div class="rt">eNavvi account active</div></div><span class="e-tag ok">Active</span></div>
+          <div class="e-row"><span class="e-ic ok"></span><div class="rm"><div class="rt">HRT Club PRO member</div><div class="rs">Formulary &amp; member pricing unlocked</div></div><span class="e-tag ok">Member</span></div>
+          <div class="e-row"><span class="e-ic ok"></span><div class="rm"><div class="rt">State license verified</div><div class="rs">TX &middot; verified in-house</div></div><span class="e-tag ok">Verified</span></div>
+          <div class="e-row"><span class="e-ic ok"></span><div class="rm"><div class="rt">Identity verified &mdash; IAL2</div></div><span class="e-tag ok">Verified</span></div>
+          <div class="e-row" id="dashEpcsRow"><span class="e-ic off"></span><div class="rm"><div class="rt">EPCS for controlled substances</div><div class="rs">Optional &middot; $20/mo, billed by eNavvi</div></div><span class="e-tag lock">Off</span></div>
+        </div>
+        <div class="e-card e-pad">
+          <div class="e-cardhead"><h3 class="e-h3">Prescriber</h3></div>
+          <div class="e-pt-grid" style="grid-template-columns:1fr 1fr">
+            <div class="e-pt-f"><label>Name</label><div class="v">Maya Ellison, MD</div></div>
+            <div class="e-pt-f"><label>NPI</label><div class="v">1748293154</div></div>
+            <div class="e-pt-f"><label>DEA</label><div class="v">BE4829137 (TX)</div></div>
+            <div class="e-pt-f"><label>Specialty</label><div class="v">Internal Medicine</div></div>
+            <div class="e-pt-f" style="grid-column:1/-1"><label>Practice</label><div class="v">600 Congress Ave, Austin TX 78701</div></div>
+          </div>
+        </div>
+      </div>
+      <h2 class="e-h2" style="margin:42px 0 16px">Quick actions</h2>
+      <div class="e-tiles">
+        <div class="e-tile" onclick="go('patients')"><div class="ti"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 7a3 3 0 0 1 0 6M21 20c0-2.3-1.4-4-3.5-4.7"/></svg></div><div class="tt">Patients</div><div class="ts">Panel, demographics &amp; history</div></div>
+        <div class="e-tile" onclick="go('write')"><div class="ti"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><div class="tt">Write a prescription</div><div class="ts">Compose, sign &amp; route</div></div>
+      </div>
+    </div>
+
+    <!-- PATIENTS -->
+    <div class="e-view" id="vPatients">
+      <span class="e-eyebrow">Patient panel</span>
+      <h1 class="e-h1">Patients</h1>
+      <p class="e-lede">A thin patient panel &mdash; demographics, eNavvi-prescribed history, and allergies. eNavvi runs an independent allergy and interaction check at signing.</p>
+      <div class="e-pt" style="margin-top:28px">
+        <div class="e-pt-aside">
+          <div class="e-pt-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="ptSearch" placeholder="Search patients" oninput="renderPatients()"></div>
+          <div class="e-pt-list" id="ptList"></div>
+          <button style="width:100%;background:var(--e-card-2);color:var(--e-ink);border:1px solid var(--e-line);padding:13px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer" onclick="go('patientAdd')">+ Add patient</button>
+        </div>
+        <div id="ptDetail"></div>
+      </div>
+    </div>
+
+    <!-- ADD PATIENT -->
+    <div class="e-view" id="vPatientAdd">
+      <div class="e-crumb"><a onclick="go('patients')">Patients</a><span class="s">/</span>Add patient</div>
+      <span class="e-eyebrow">New patient</span>
+      <h1 class="e-h1">Add a patient</h1>
+      <div class="e-card e-pad" style="margin-top:24px;max-width:700px">
+        <div class="e-frow"><div class="e-field"><label>First name</label><input id="paFirst" placeholder="First name"></div><div class="e-field"><label>Last name</label><input id="paLast" placeholder="Last name"></div></div>
+        <div class="e-frow three"><div class="e-field"><label>Date of birth</label><input id="paDob" placeholder="MM/DD/YYYY"></div><div class="e-field"><label>Sex</label><select id="paSex"><option>Male</option><option>Female</option></select></div><div class="e-field"><label>Phone</label><input id="paPhone" placeholder="(555) 555-5555"></div></div>
+        <div class="e-frow full"><div class="e-field"><label>Email</label><input id="paEmail" placeholder="patient@email.com"></div></div>
+        <div class="e-foot-nav"><button class="e-btn ghost" style="color:var(--e-ink);border-color:var(--e-line)" onclick="go('patients')">Cancel</button><button class="e-btn" onclick="addPatient()">Add to panel</button></div>
+      </div>
+    </div>
+
+    <!-- ENCOUNTER NOTE -->
+    <div class="e-view" id="vNote">
+      <div class="e-crumb"><a onclick="go('patients')">Patients</a><span class="s">/</span>Encounter note</div>
+      <span class="e-eyebrow">Encounter note</span>
+      <h1 class="e-h1">Encounter note</h1>
+      <div class="e-note-banner" id="noteBanner" style="margin-top:18px"></div>
+      <div class="e-card e-pad" style="max-width:860px">
+        <div class="e-field" style="margin-bottom:18px"><label>Subjective</label><textarea id="noteS" placeholder="Patient-reported symptoms, history of present illness...">45F, peri-menopausal. Reports vasomotor symptoms — hot flashes, disrupted sleep. On TRT titration follow-up.</textarea></div>
+        <div class="e-field" style="margin-bottom:18px"><label>Objective</label><textarea id="noteO" placeholder="Vitals, exam, labs reviewed...">Stable vitals. Tolerating current regimen, no adverse effects reported.</textarea></div>
+        <div class="e-field" style="margin-bottom:18px"><label>Assessment</label><textarea id="noteA" placeholder="Clinical impression...">Symptomatic management appropriate; continue therapy with dose adjustment.</textarea></div>
+        <div class="e-field" style="margin-bottom:8px"><label>Plan</label><textarea id="noteP" placeholder="Treatment plan, prescriptions...">Adjust testosterone cypionate dose. e-prescribe via eNavvi. Follow up 8 weeks.</textarea></div>
+        <div class="e-foot-nav"><button class="e-btn ghost" style="color:var(--e-ink);border-color:var(--e-line)" onclick="saveNote()">Save note</button><button class="e-btn" onclick="go('write')">Start prescription &rarr;</button></div>
+      </div>
+    </div>
+
+    <!-- WRITE -->
+    <div class="e-view" id="vWrite">
+      <div class="e-crumb"><a onclick="go('dashboard')">Dashboard</a><span class="s">/</span>Write prescription</div>
+      <span class="e-eyebrow">New prescription</span>
+      <h1 class="e-h1">Write prescription</h1>
+      <div class="e-note-banner" id="writePatient" style="margin-top:18px"></div>
+      <div class="e-card e-pad" style="max-width:880px">
+        <div class="rx-step"><span class="rx-stepnum">+</span><div><div class="rx-steptitle">Add a medication</div><div class="rx-stepsub">Pick a product and add it &mdash; each medication gets its own prescription details below</div></div></div>
+        <div class="rx-add"><div id="drugPicker" style="flex:1"></div><button class="e-btn" id="addDrugBtn" onclick="addRxFromSelect()">+ Add to prescription</button></div>
+        <div id="rxLines"></div>
+        <div class="e-alert" style="margin:18px 0 4px"><span class="ai">i</span><div><div class="at">Independent safety check</div><div class="ab">eNavvi runs its own drug-interaction and allergy check across every medication on this prescription against the patient's record at signing &mdash; defense-in-depth, separate from any upstream clinical system.</div></div></div>
+        <div class="e-foot-nav"><button class="e-btn ghost" style="color:var(--e-ink);border-color:var(--e-line)" onclick="go('dashboard')">Back to dashboard</button><button class="e-btn" id="toReviewBtn" onclick="toReview()">Continue to review &rarr;</button></div>
+      </div>
+    </div>
+
+    <!-- REVIEW & SIGN -->
+    <div class="e-view" id="vReview">
+      <div class="e-crumb"><a onclick="go('write')">Write</a><span class="s">/</span>Review &amp; sign</div>
+      <span class="e-eyebrow">Review &amp; sign</span>
+      <h1 class="e-h1">Review &amp; sign</h1>
+      <div class="e-grid2" style="margin-top:26px;align-items:start">
+        <div>
+          <div class="e-order" id="reviewOrder"></div>
+          <div id="reviewSign"></div>
+        </div>
+        <div>
+          <div class="e-card e-pad">
+            <div class="e-cardhead"><h3 class="e-h3">Route to pharmacy</h3></div>
+            <div class="rx-pharm-mode" id="pharmMode">
+              <button class="on" onclick="setPharmMode('hrt')">The HRT Club pharmacy<span class="sm">Fulfilled &amp; shipped to patient</span></button>
+              <button onclick="setPharmMode('other')">A different pharmacy<span class="sm">Search the Surescripts network</span></button>
+            </div>
+            <div id="pharmBody"></div>
+            <label class="e-attest2"><input type="checkbox" id="eAttest" checked> I certify this prescription is for a legitimate medical purpose in the usual course of my practice.</label>
+            <button class="e-btn block" id="signBtn" onclick="sign()" style="margin-top:18px">Sign &amp; transmit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="e-view" id="vSuccess">
+      <div class="e-success">
+        <div class="sck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg></div>
+        <h1 class="e-h1" style="text-align:center">Prescription transmitted</h1>
+        <p class="e-lede" id="successLede" style="margin:14px auto 30px;text-align:center">Sent via Surescripts to Transition Pharmacy Services. A copy is on the patient's eNavvi record.</p>
+        <div class="e-receipt" id="successReceipt"></div>
+        <div style="text-align:center"><button class="e-btn" onclick="resetFlow()">Write another &rarr;</button></div>
+      </div>
+    </div>
+
+    <!-- EPCS SETTINGS -->
+    <div class="e-view" id="vEpcs">
+      <div class="e-crumb"><a onclick="go('dashboard')">Dashboard</a><span class="s">/</span>EPCS</div>
+      <span class="e-eyebrow">EPCS &mdash; eNavvi</span>
+      <h1 class="e-h1">Electronic Prescribing of Controlled Substances</h1>
+      <p class="e-lede">EPCS is an optional add-on, provided and billed by eNavvi &mdash; independent from The HRT Club. $20/month.</p>
+      <div id="epcsBody" style="margin-top:28px"></div>
+    </div>
+
+    <!-- CHECKOUT -->
+    <div class="e-view" id="vCheckout">
+      <div class="e-prog"><span class="pb done"></span><span class="pb now"></span><span class="pb"></span></div>
+      <span class="e-eyebrow">Activate EPCS &middot; Step 1 of 2</span>
+      <h1 class="e-h1">Subscribe to EPCS</h1>
+      <div class="e-grid2" style="margin-top:26px;align-items:start">
+        <div class="e-card e-pad">
+          <div class="e-cardhead"><h3 class="e-h3">Payment</h3></div>
+          <div class="e-frow full" style="margin-bottom:16px"><div class="e-field"><label>Name on card</label><input id="ckName" placeholder="Maya Ellison"></div></div>
+          <div class="e-frow full" style="margin-bottom:16px"><div class="e-field"><label>Card number</label><input id="ckCard" placeholder="Card number"></div></div>
+          <div class="e-frow"><div class="e-field"><label>Expiry</label><input id="ckExp" placeholder="MM / YY"></div><div class="e-field"><label>CVC</label><input id="ckCvc" placeholder="CVC"></div></div>
+          <div class="e-paynote">Billed by eNavvi. The HRT Club never sees or processes this payment.</div>
+          <button class="e-btn block" style="margin-top:18px" onclick="startSubscription()">Subscribe &mdash; $20/mo</button>
+        </div>
+        <div>
+          <div class="e-plan">
+            <div class="pe">EPCS add-on</div>
+            <div class="pp">$20<span> / month</span></div>
+            <div class="e-feats">
+              <div class="e-feat"><span class="fk"></span>Prescribe Schedule II&ndash;V controlled substances</div>
+              <div class="e-feat"><span class="fk"></span>DEA-compliant two-factor signing</div>
+              <div class="e-feat"><span class="fk"></span>WORM audit trail &middot; 10-year retention</div>
+              <div class="e-feat"><span class="fk"></span>Cancel anytime</div>
+            </div>
+          </div>
+          <div class="e-boundary">
+            <div class="bh"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6l-7-3Z"/></svg> Who pays for what</div>
+            You pay <b>eNavvi</b> $20/month for EPCS. <b>The HRT Club collects no payment</b> for EPCS and is not part of this transaction &mdash; keeping the arrangement clean.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVATE -->
+    <div class="e-view" id="vActivate">
+      <div class="e-prog"><span class="pb done"></span><span class="pb done"></span><span class="pb now"></span></div>
+      <span class="e-eyebrow">Activate EPCS &middot; Step 2 of 2</span>
+      <h1 class="e-h1">Verify &amp; bind your credentials</h1>
+      <p class="e-lede">eNavvi verifies your DEA registration in-house and binds your two-factor signing credential. No identity re-check &mdash; your IAL2 verification carries over.</p>
+      <div class="e-card e-pad" style="margin-top:26px;max-width:740px">
+        <div id="act1" class="e-cred"><div class="cspin"></div><div><div class="cn">Verifying DEA registration&hellip;</div><div class="cm">In-house verification</div></div></div>
+        <div id="act2" class="e-cred" style="margin-top:14px;opacity:.5"><div class="cspin" style="border-top-color:var(--e-line);animation:none"></div><div><div class="cn">Bind two-factor signing</div><div class="cm">Microsoft Authenticator biometric</div></div></div>
+        <div id="actFinish" class="hidden" style="margin-top:22px"><button class="e-btn block" onclick="finishActivation()">Finish &mdash; EPCS active</button></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================ MODALS ============================ -->
+<div class="e-scrim hidden" id="gateModal">
+  <div class="e-modal">
+    <div class="e-modal-x" onclick="closeGate()">&times;</div>
+    <div class="e-gatebadge"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Controlled substance</div>
+    <h2>EPCS required to prescribe this</h2>
+    <div class="mb">This item is a Schedule III controlled substance. Prescribing it electronically requires active EPCS &mdash; an optional add-on provided and billed by eNavvi.</div>
+    <div class="e-modal-boundary"><div class="bh"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6l-7-3Z"/></svg> Who pays for what</div>You pay eNavvi $20/month for EPCS. The HRT Club collects no payment and is not part of this transaction.</div>
+    <button class="e-btn block" onclick="closeGate();goCheckout()">Activate EPCS &mdash; $20/mo &rarr;</button>
+    <button class="e-btn block ghost" style="margin-top:10px;color:var(--e-ink);border-color:var(--e-line)" onclick="closeGate()">Not now</button>
+  </div>
+</div>
+<div class="e-scrim hidden" id="bioModal">
+  <div class="e-modal">
+    <div class="e-modal-x" onclick="closeBio()">&times;</div>
+    <div class="e-gatebadge" style="background:rgba(59,183,160,.14);color:var(--e-teal-deep)"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6l-7-3Z"/></svg> EPCS signing</div>
+    <h2>Approve on your device</h2>
+    <div class="mb">Microsoft Authenticator sent a biometric approval request to your phone. Approve with Face ID / fingerprint to sign this controlled-substance prescription.</div>
+    <div class="e-modal-bio">
+      <div class="e-bio-phone"><div class="e-ring"></div></div>
+      <div class="e-bio-t" id="bioT">Waiting for approval&hellip;</div>
+      <div class="e-bio-s" id="bioS">Schedule III &middot; Testosterone</div>
+    </div>
+    <button class="e-btn block" style="margin-top:18px" onclick="completeBio()">Simulate biometric approval</button>
+  </div>
+</div>
+<script>
+var FORMULARY = [
+  {sku:"HRT-EST-001", cat:"Estrogens", name:"EstroGel® 0.06%", generic:"Estradiol Gel", brand:"ESTRACE", strengths:["0.06%"], form:"Gel, transdermal", indication:"Indicated for the treatment of moderate to severe VMS due to menopause and treatment of moderate to severe symptoms of VVA due to menopause.", price:30, retail:158, unit:"50 gm canister", ndc:"00051-7400-30", schedule:"—", pkg:"tube", bio:true},
+  {sku:"HRT-EST-002", cat:"Estrogens", name:"Estradiol Tablets, USP", generic:"Estradiol", brand:"ESTRACE", strengths:["0.5 mg","1.0 mg","2.0 mg"], form:"Tablet", indication:"Indicated for the treatment of moderate to severe VMS due to menopause and treatment of moderate to severe symptoms of VVA due to menopause.", price:10, retail:12, unit:"30 tablets", ndc:"00378-1452-93", schedule:"—", pkg:"bottle-teal", bio:true},
+  {sku:"HRT-EST-003", cat:"Estrogens", name:"Estradiol Patch, Extended Release", generic:"Estradiol", brand:"MINIVELLE", strengths:["0.025 mg/day","0.0375 mg/day","0.05 mg/day","0.075 mg/day","0.10 mg/day"], form:"Patch, transdermal", indication:"Moderate-to-severe vasomotor symptoms due to menopause and prevention of postmenopausal osteoporosis.", price:48, retail:101, unit:"Box of 8 patches", ndc:"00591-3563-44", schedule:"—", pkg:"patch", bio:true},
+  {sku:"HRT-EST-004", cat:"Estrogens", name:"Estradiol Gel 0.1%", generic:"Estradiol", brand:"DIVIGEL", strengths:["0.25 mg","0.5 mg","0.75 mg","1.0 mg","1.25 mg"], form:"Gel, transdermal sachet", indication:"Moderate to severe vasomotor symptoms due to menopause. Gram-filled single-dose packets.", price:35, retail:171, unit:"Box of 30 packets", ndc:"00642-7565-30", schedule:"—", pkg:"sachet-teal", bio:true},
+  {sku:"HRT-EST-005", cat:"Estrogens", name:"Estradiol Valerate Injection — Multi-dose", generic:"Estradiol valerate", brand:"DELESTROGEN", strengths:["20 mg/mL"], form:"Injection, IM", indication:"Treatment of moderate to severe vasomotor symptoms due to menopause; female hypogonadism, primary ovarian failure.", price:129, retail:220, unit:"5 mL vial", ndc:"00574-0820-05", schedule:"—", pkg:"vial", bio:true},
+  {sku:"HRT-EST-006", cat:"Estrogens", name:"Estradiol Valerate Injection — Multi-dose", generic:"Estradiol valerate", brand:"DELESTROGEN", strengths:["40 mg/mL"], form:"Injection, IM", indication:"Treatment of moderate to severe vasomotor symptoms due to menopause; female hypogonadism, primary ovarian failure.", price:199, retail:330, unit:"5 mL vial", ndc:"00574-0840-05", schedule:"—", pkg:"vial", bio:true},
+  {sku:"HRT-EST-007", cat:"Estrogens", name:"Estradiol Vaginal Cream, USP 0.01%", generic:"Estradiol", brand:"ESTRACE", strengths:["0.01%"], form:"Cream, vaginal", indication:"Treatment of moderate to severe symptoms of VVA due to menopause.", price:25, retail:35, unit:"42.5 gm tube", ndc:"00430-3754-14", schedule:"—", pkg:"tube", bio:true},
+  {sku:"HRT-EST-008", cat:"Estrogens", name:"Estradiol Vaginal Inserts — Starter", generic:"Estradiol", brand:"VAGIFEM", strengths:["10 mcg"], form:"Insert, vaginal", indication:"Treatment of vaginal atrophy due to low levels of estrogen. Single-use applicator.", price:38, retail:74, unit:"8 inserts", ndc:"00169-5181-08", schedule:"—", pkg:"box-teal", bio:true},
+  {sku:"HRT-EST-009", cat:"Estrogens", name:"Estradiol Vaginal Inserts — Maintenance", generic:"Estradiol", brand:"VAGIFEM", strengths:["10 mcg"], form:"Insert, vaginal", indication:"Treatment of vaginal atrophy due to low levels of estrogen. Single-use applicator. Maintenance.", price:74, retail:167, unit:"18 inserts", ndc:"00169-5181-18", schedule:"—", pkg:"box-teal", bio:true},
+  {sku:"HRT-EST-010", cat:"Estrogens", name:"Imvexxy®", generic:"Estradiol vaginal softgel", brand:"IMVEXXY", strengths:["4 mcg","10 mcg"], form:"Insert, vaginal softgel", indication:"Treatment of moderate to severe dyspareunia, a symptom of VVA, due to menopause.", price:52, retail:110, unit:"8 inserts", ndc:"00642-0410-08", schedule:"—", pkg:"box-teal", bio:true},
+
+  {sku:"HRT-PRG-001", cat:"Progesterone", name:"Progesterone Capsules", generic:"Progesterone, micronized", brand:"PROMETRIUM", strengths:["100 mg","200 mg"], form:"Capsule, oral", indication:"Prevention of endometrial hyperplasia in nonhysterectomized postmenopausal women receiving conjugated estrogens; secondary amenorrhea.", price:15, retail:135, unit:"30 capsules", ndc:"00378-7321-93", schedule:"—", pkg:"bottle-blue", bio:true},
+
+  {sku:"HRT-COM-001", cat:"Progesterone + Estrogen", name:"Bijuva®", generic:"Estradiol + Progesterone", brand:"BIJUVA", strengths:["0.5 mg/100 mg","1 mg/100 mg"], form:"Capsule, oral", indication:"Treatment of moderate to severe vasomotor symptoms due to menopause in women with a uterus.", price:52, retail:437, unit:"30 capsules", ndc:"70720-0501-30", schedule:"—", pkg:"bottle-blue", bio:true},
+
+  {sku:"HRT-TST-001", cat:"Testosterone", name:"AndroGel® 1.62%", generic:"Testosterone Gel", brand:"ANDROGEL", strengths:["1.62%"], form:"Gel, transdermal pump", indication:"Replacement therapy in males for conditions associated with deficiency or absence of endogenous testosterone.", price:40, retail:734, unit:"88 gm bottle", ndc:"00051-8450-88", schedule:"C-III", pkg:"bottle-androgel", bio:true},
+  {sku:"HRT-TST-002", cat:"Testosterone", name:"Testosterone Gel — Pump (2-Pack)", generic:"Testosterone Gel", brand:"ANDROGEL", strengths:["1%"], form:"Gel, transdermal pump", indication:"Used to treat adult males with low or no testosterone due to certain medical conditions. Laboratory testing required.", price:65, retail:95, unit:"2-pack bottles · 88 gm each", ndc:"00574-7050-30", schedule:"C-III", pkg:"pump-pair", bio:true},
+  {sku:"HRT-TST-003", cat:"Testosterone", name:"Testosterone Gel — Packets 30ct", generic:"Testosterone Gel", brand:"ANDROGEL", strengths:["1% / 2.5g packets"], form:"Gel packets", indication:"Used to treat adult males with low or no testosterone due to certain medical conditions.", price:65, retail:95, unit:"30 × 2.5 g packets", ndc:"00051-8425-30", schedule:"C-III", pkg:"box-teal", bio:true},
+  {sku:"HRT-TST-004", cat:"Testosterone", name:"Testosterone Gel — Packets 30ct", generic:"Testosterone Gel", brand:"ANDROGEL", strengths:["1% / 5g packets"], form:"Gel packets", indication:"Used to treat adult males with low or no testosterone due to certain medical conditions.", price:75, retail:95, unit:"30 × 5 g packets", ndc:"00051-8450-30", schedule:"C-III", pkg:"box-teal", bio:true},
+  {sku:"HRT-TST-005", cat:"Testosterone", name:"Testosterone Gel — Packets 3ct", generic:"Testosterone Gel", brand:"ANDROGEL", strengths:["1% / 2.5g packets"], form:"Gel packets", indication:"Trial pack. Used to treat adult males with low or no testosterone.", price:18, retail:25, unit:"3 × 2.5 g packets", ndc:"00051-8425-03", schedule:"C-III", pkg:"box-teal", bio:true},
+  {sku:"HRT-TST-006", cat:"Testosterone", name:"Testosterone Gel — Packets 3ct", generic:"Testosterone Gel", brand:"ANDROGEL", strengths:["1% / 5g packets"], form:"Gel packets", indication:"Trial pack. Used to treat adult males with low or no testosterone.", price:18, retail:25, unit:"3 × 5 g packets", ndc:"00051-8450-03", schedule:"C-III", pkg:"box-teal", bio:true},
+  {sku:"HRT-TST-007", cat:"Testosterone", name:"Testosterone Cypionate — Single Dose", generic:"Testosterone cypionate", brand:"DEPO-TESTOSTERONE", strengths:["200 mg/mL"], form:"Injection, IM", indication:"Replacement therapy for primary hypogonadism (congenital or acquired) and hypogonadotropic hypogonadism.", price:15, retail:58, unit:"1 mL single-use vial", ndc:"00009-0085-01", schedule:"C-III", pkg:"vial", bio:true},
+  {sku:"HRT-TST-008", cat:"Testosterone", name:"Testosterone Cypionate — Multi-dose", generic:"Testosterone cypionate", brand:"DEPO-TESTOSTERONE", strengths:["100 mg/mL","200 mg/mL"], form:"Injection, IM", indication:"Replacement therapy for primary hypogonadism (congenital or acquired) and hypogonadotropic hypogonadism.", price:45, retail:58, unit:"10 mL multi-dose vial", ndc:"00009-0417-02", schedule:"C-III", pkg:"vial", bio:true},
+  {sku:"HRT-TST-009", cat:"Testosterone", name:"Testosterone 1% Gel Tubes — 30ct", generic:"Testosterone Gel", brand:"TESTIM", strengths:["50 mg / 5 gm"], form:"Gel tube, transdermal", indication:"Replacement therapy in males for conditions associated with deficiency or absence of endogenous testosterone.", price:120, retail:380, unit:"30 tubes × 5 g", ndc:"54482-0500-30", schedule:"C-III", pkg:"box-teal", bio:true},
+  {sku:"HRT-TST-010", cat:"Testosterone", name:"Testosterone 1% Gel Tubes — 3ct", generic:"Testosterone Gel", brand:"TESTIM", strengths:["50 mg / 5 gm"], form:"Gel tube, transdermal", indication:"Trial pack. Replacement therapy for testosterone deficiency.", price:18, retail:38, unit:"3 tubes × 5 g", ndc:"54482-0500-03", schedule:"C-III", pkg:"box-teal", bio:true},
+  {sku:"HRT-TST-011", cat:"Testosterone", name:"Andrela (pre-filled syringes)", generic:"Testosterone cypionate", brand:"503B COMPOUNDED", strengths:["100 mg/mL","200 mg/mL"], form:"Injection, IM — pre-filled syringe", indication:"503B outsourcing-facility compounded testosterone cypionate in single-use pre-filled syringes. Replacement therapy for male hypogonadism.", price:25, retail:70, unit:"4 pre-filled syringes × 1 mL", ndc:"—", schedule:"C-III", pkg:"vial", bio:true},
+
+  {sku:"HRT-SXH-001", cat:"Sexual Health", name:"Sildenafil Tablets, USP", generic:"Sildenafil citrate", brand:"VIAGRA", strengths:["25 mg"], form:"Tablet", indication:"Treatment of erectile dysfunction.", price:15, retail:65, unit:"30 tablets", ndc:"00093-5187-56", schedule:"—", pkg:"bottle-teal", bio:false},
+  {sku:"HRT-SXH-002", cat:"Sexual Health", name:"Sildenafil Tablets, USP", generic:"Sildenafil citrate", brand:"VIAGRA", strengths:["50 mg","100 mg"], form:"Tablet", indication:"Treatment of erectile dysfunction.", price:18, retail:75, unit:"30 tablets", ndc:"00093-5188-56", schedule:"—", pkg:"bottle-teal", bio:false},
+  {sku:"HRT-SXH-003", cat:"Sexual Health", name:"Tadalafil Tablets, USP", generic:"Tadalafil", brand:"CIALIS", strengths:["2.5 mg","5 mg"], form:"Tablet", indication:"Treatment of erectile dysfunction and BPH; daily dosing.", price:15, retail:65, unit:"30 tablets", ndc:"13668-0117-30", schedule:"—", pkg:"bottle-teal", bio:false},
+  {sku:"HRT-SXH-004", cat:"Sexual Health", name:"Tadalafil Tablets, USP", generic:"Tadalafil", brand:"CIALIS", strengths:["10 mg","20 mg"], form:"Tablet", indication:"Treatment of erectile dysfunction; as-needed dosing.", price:18, retail:75, unit:"30 tablets", ndc:"13668-0119-30", schedule:"—", pkg:"bottle-teal", bio:false},
+
+  {sku:"HRT-FRT-001", cat:"Fertility", name:"MiloPhene™", generic:"Clomiphene citrate", brand:"CLOMID", strengths:["50 mg"], form:"Tablet", indication:"Treatment of ovulatory dysfunction in women desiring pregnancy.", price:32, retail:56, unit:"5 tablets", ndc:"00378-1701-05", schedule:"—", pkg:"bottle-teal", bio:false},
+  {sku:"HRT-FRT-002", cat:"Fertility", name:"Pregnyl® HCG Injection Kit", generic:"Human Chorionic Gonadotropin", brand:"PREGNYL", strengths:["10,000 u / 10 mL"], form:"Injection, multi-dose", indication:"Selected cases of hypogonadotropic hypogonadism; induction of ovulation and pregnancy.", price:229, retail:248, unit:"10 mL multi-dose vial", ndc:"00052-0353-31", schedule:"—", pkg:"box-tan", bio:true},
+  {sku:"HRT-FRT-003", cat:"Fertility", name:"Follistim® AQ Cartridge", generic:"Follitropin beta", brand:"FOLLISTIM AQ", strengths:["600 IU / 0.72 mL"], form:"Injection, SC cartridge", indication:"Use in women to stimulate ovaries for IVF; in men to treat infertility due to hypogonadotropic hypogonadism.", price:1799, retail:3070, unit:"600 IU cartridge (PEN NOT INCLUDED)", ndc:"00052-0349-01", schedule:"—", pkg:"box-orange", bio:false, coldChain:true},
+
+  {sku:"HRT-CON-001", cat:"Contraceptives", name:"EnilloRing®", generic:"Etonogestrel/Ethinyl Estradiol", brand:"NUVARING", strengths:["0.120 mg / 0.015 mg"], form:"Ring, vaginal", indication:"Contraception. Generic NuvaRing equivalent.", price:109, retail:280, unit:"3 rings", ndc:"00052-0273-03", schedule:"—", pkg:"box-teal", bio:false, coldChain:true},
+  {sku:"HRT-CON-002", cat:"Contraceptives", name:"Estarylla®", generic:"Norgestimate/Ethinyl Estradiol", brand:"ORTHO-CYCLEN", strengths:["0.25 mg / 0.035 mg"], form:"Tablet, 28-day pack", indication:"Contraception. Combined oral contraceptive.", price:20, retail:60, unit:"3 packs (28 ct/pk)", ndc:"00555-9134-58", schedule:"—", pkg:"pack", bio:false},
+  {sku:"HRT-CON-003", cat:"Contraceptives", name:"Isibloom®", generic:"Desogestrel/Ethinyl Estradiol", brand:"ORTHO-CEPT", strengths:["0.15 mg / 0.03 mg"], form:"Tablet, 28-day pack", indication:"Contraception. Combined oral contraceptive.", price:20, retail:60, unit:"3 packs (28 ct/pk)", ndc:"68180-0852-13", schedule:"—", pkg:"pack", bio:false},
+  {sku:"HRT-CON-004", cat:"Contraceptives", name:"Syeda®", generic:"Drospirenone/Ethinyl Estradiol", brand:"YASMIN", strengths:["3 mg / 0.03 mg"], form:"Tablet, 28-day pack", indication:"Contraception. Combined oral contraceptive.", price:24, retail:70, unit:"3 packs (28 ct/pk)", ndc:"00093-5417-58", schedule:"—", pkg:"pack", bio:false},
+  {sku:"HRT-CON-005", cat:"Contraceptives", name:"Vienva®", generic:"Levonorgestrel/Ethinyl Estradiol", brand:"ALESSE", strengths:["0.1 mg / 0.02 mg"], form:"Tablet, 28-day pack", indication:"Contraception. Combined oral contraceptive.", price:19, retail:55, unit:"3 packs (28 ct/pk)", ndc:"59762-1791-03", schedule:"—", pkg:"pack", bio:false},
+  {sku:"HRT-CON-006", cat:"Contraceptives", name:"Loryna®", generic:"Drospirenone/Ethinyl Estradiol", brand:"YAZ", strengths:["3 mg / 0.02 mg"], form:"Tablet, 28-day pack", indication:"Contraception. Combined oral contraceptive.", price:20, retail:70, unit:"3 packs (28 ct/pk)", ndc:"00093-5421-58", schedule:"—", pkg:"pack", bio:false},
+  {sku:"HRT-CON-007", cat:"Contraceptives", name:"Meleya™", generic:"Norethindrone", brand:"MICRONOR", strengths:["0.35 mg"], form:"Tablet, 28-day pack", indication:"Contraception. Progestin-only — strict timing required.", price:39, retail:90, unit:"3 packs (28 ct/pk)", ndc:"00378-0865-93", schedule:"—", pkg:"pack", bio:false},
+
+  {sku:"HRT-OTH-001", cat:"Other Treatments", name:"Anastrozole", generic:"Anastrozole", brand:"ARIMIDEX", strengths:["1 mg"], form:"Tablet", indication:"Aromatase inhibitor — adjunct for estrogen management in TRT.", price:5, retail:12, unit:"12 tablets", ndc:"00310-0201-12", schedule:"—", pkg:"bottle-teal", bio:false},
+  {sku:"HRT-OTH-002", cat:"Other Treatments", name:"Anastrozole", generic:"Anastrozole", brand:"ARIMIDEX", strengths:["1 mg"], form:"Tablet", indication:"Aromatase inhibitor — adjunct for estrogen management in TRT.", price:21, retail:45, unit:"50 tablets", ndc:"00310-0201-50", schedule:"—", pkg:"bottle-teal", bio:false},
+  {sku:"HRT-OTH-003", cat:"Other Treatments", name:"Gallifrey™", generic:"Norethindrone acetate", brand:"AYGESTIN", strengths:["5 mg"], form:"Tablet", indication:"Treatment of secondary amenorrhea, endometriosis, and abnormal uterine bleeding.", price:35, retail:110, unit:"50 tablets", ndc:"00781-5031-50", schedule:"—", pkg:"bottle-blue", bio:false},
+  {sku:"HRT-OTH-004", cat:"Other Treatments", name:"Fosfomycin Granules", generic:"Fosfomycin tromethamine", brand:"MONUROL", strengths:["3 g"], form:"Granules for oral solution", indication:"Single-dose treatment for uncomplicated UTI.", price:9, retail:95, unit:"1 sachet", ndc:"00456-4300-08", schedule:"—", pkg:"sachet-teal", bio:false},
+  {sku:"HRT-OTH-005", cat:"Other Treatments", name:"Finasteride", generic:"Finasteride", brand:"PROPECIA", strengths:["1 mg"], form:"Tablet", indication:"Treatment of androgenetic alopecia in men.", price:15, retail:75, unit:"30 tablets", ndc:"00378-3171-93", schedule:"—", pkg:"bottle-teal", bio:false},
+  {sku:"HRT-OTH-006", cat:"Other Treatments", name:"Minoxidil Tablets", generic:"Minoxidil, oral (low-dose)", brand:"—", strengths:["2.5 mg"], form:"Tablet", indication:"Low-dose oral minoxidil — off-label for alopecia. Counsel on hypotension/edema.", price:15, retail:40, unit:"100 tablets", ndc:"00591-0381-01", schedule:"—", pkg:"bottle-teal", bio:false},
+];
+
+function pkgFor(item){
+  // Render the appropriate HRT Club packaging mock based on the item's pkg type.
+  // Each variant matches actual product photography from theHRTClub.com.
+  var logoWhite = '<div class="pkg-logo"><span class="t">The</span><span class="m">HRT</span><span class="b">Club</span></div>';
+  var logoDark  = '<div class="pkg-logo dark"><span class="t">The</span><span class="m">HRT</span><span class="b">Club</span></div>';
+  var logoTiny  = '<div class="pkg-logo tiny dark"><span class="t">The</span><span class="m">HRT</span><span class="b">Club</span></div>';
+  var p = item.pkg || "box-teal";
+
+  switch(p){
+    case "bottle-teal":     return '<div class="pcard-pkg bottle-teal">'+logoTiny+'</div>';
+    case "bottle-blue":     return '<div class="pcard-pkg bottle-blue">'+logoTiny+'</div>';
+    case "bottle-androgel": return '<div class="pcard-pkg bottle-androgel"></div>';
+    case "pump-pair":       return '<div class="pcard-pkg-pair"><div class="pcard-pkg pump-white">'+logoTiny+'</div><div class="pcard-pkg pump-white">'+logoTiny+'</div></div>';
+    case "tube":            return '<div class="pcard-pkg tube">'+logoTiny+'</div>';
+    case "sachet-teal":     return '<div class="pcard-pkg sachet-teal">'+logoTiny+'</div>';
+    case "patch":           return '<div class="pcard-pkg patch">'+logoWhite+'</div>';
+    case "vial":            return '<div class="pcard-pkg vial"></div>';
+    case "box-teal":        return '<div class="pcard-pkg box-teal">'+logoWhite+'</div>';
+    case "box-tan":         return '<div class="pcard-pkg box-tan"></div>';
+    case "box-orange":      return '<div class="pcard-pkg box-orange"></div>';
+    case "pack":            return '<div class="pcard-pkg pack">'+logoWhite+'</div>';
+    default:                return '<div class="pcard-pkg">'+logoWhite+'</div>';
+  }
+}
+
+/* ===================== STATE ===================== */
+var STATE = { ialDone:false, subscribed:false, epcsActive:false };
+var currentCat = "all";
+var rxList = [];
+var activeRx = 0;
+var rxSend = 0;
+/* Pharmacy routing: HRT Club's own pharmacy, or any Surescripts-connected pharmacy */
+var HRT_PHARMACY = {name:'Transition Pharmacy Services', npi:'1336325265', addr:'The HRT Club fulfillment · ships to patient', hrt:true};
+var PHARMACY_DIRECTORY = [
+  {name:'CVS Pharmacy #4821', npi:'1093827465', addr:'2400 Guadalupe St, Austin TX 78705'},
+  {name:'Walgreens #6612', npi:'1275093846', addr:'1000 E 41st St, Austin TX 78751'},
+  {name:'H-E-B Pharmacy — Mueller', npi:'1548209371', addr:'1801 E 51st St, Austin TX 78723'},
+  {name:'Costco Pharmacy #0182', npi:'1629384756', addr:'10401 Research Blvd, Austin TX 78759'},
+  {name:'Tarrytown Pharmacy', npi:'1730495862', addr:'2727 Exposition Blvd, Austin TX 78703'},
+  {name:'Walmart Pharmacy #1205', npi:'1841506973', addr:'710 E Ben White Blvd, Austin TX 78704'},
+  {name:'Alliance Rx / Walgreens Specialty', npi:'1952617084', addr:'Mail-order specialty · nationwide'},
+  {name:'Kroger Pharmacy #0344', npi:'1063728195', addr:'2200 W Parmer Ln, Austin TX 78727'},
+  {name:'People\u2019s Rx — Lamar', npi:'1174839206', addr:'4018 N Lamar Blvd, Austin TX 78756'},
+  {name:'LifeMD Partner Pharmacy', npi:'1285940317', addr:'503A partner · ships to patient'}
+];
+/* selected routing: {name,npi,addr,hrt?} — defaults to the HRT Club pharmacy */
+var rxPharmacy = HRT_PHARMACY;
+var pharmMode = 'hrt';
+var pendingSku = null;
+var bioTimer = null;
+
+var PATIENTS = [
+ {id:'p1', name:'Marcus Bennett', sex:'Male', dob:'08/12/1981', age:'44', mrn:'HRT-40281', phone:'(512) 555-0188', email:'mbennett@email.com', allergies:[], rx:[{name:'Testosterone Cypionate 200 mg/mL', detail:'Inject 0.5 mL IM weekly · qty 1 · 0 refills', when:'6 wks ago'}]},
+ {id:'p2', name:'Diane Whitfield', sex:'Female', dob:'11/03/1973', age:'52', mrn:'HRT-40312', phone:'(512) 555-0145', email:'dwhitfield@email.com', allergies:['Sulfa'], rx:[{name:'Estradiol 0.05 mg/day patch', detail:'Apply twice weekly · qty 8 · 2 refills', when:'3 wks ago'}]},
+ {id:'p3', name:'Robert Tanaka', sex:'Male', dob:'02/21/1986', age:'39', mrn:'HRT-40355', phone:'(512) 555-0162', email:'rtanaka@email.com', allergies:[], rx:[{name:'Enclomiphene 12.5 mg', detail:'Take 1 cap daily · qty 30 · 3 refills', when:'2 mo ago'}]},
+ {id:'p4', name:'Sophia Marino', sex:'Female', dob:'06/30/1978', age:'47', mrn:'HRT-40390', phone:'(512) 555-0173', email:'smarino@email.com', allergies:['Penicillin'], rx:[{name:'Progesterone 100 mg', detail:'1 cap nightly · qty 30 · 5 refills', when:'5 wks ago'}]},
+ {id:'p5', name:'James Okafor', sex:'Male', dob:'04/17/1967', age:'58', mrn:'HRT-40421', phone:'(512) 555-0199', email:'jokafor@email.com', allergies:[], rx:[]}
+];
+var currentPatient = PATIENTS[0];
+
+/* ===================== SURFACE NAV ===================== */
+function showSurface(id){
+  ['handoffSurface','toolSurface'].forEach(function(s){
+    var el=document.getElementById(s); if(!el) return; el.classList.remove('on'); el.style.display='none';
+  });
+  var t=document.getElementById(id); t.style.display='block'; t.classList.add('on');
+  window.scrollTo({top:0});
+}
+function scrollTo2(id){ var e=document.getElementById(id); if(e) e.scrollIntoView({behavior:'smooth',block:'start'}); }
+function enterHandoff(){ showSurface('handoffSurface'); }
+function enterTool(){ showSurface('toolSurface'); if(!STATE.ialDone) go('ial2'); else go('dashboard'); }
+
+/* ===================== TOOL VIEW NAV ===================== */
+var VIEWS={ ial2:'vIal2', dashboard:'vDashboard', patients:'vPatients', patientAdd:'vPatientAdd', note:'vNote', write:'vWrite', review:'vReview', success:'vSuccess', epcs:'vEpcs', checkout:'vCheckout', activate:'vActivate' };
+
+function go(view){
+  var id=VIEWS[view]; if(!id) return;
+  var views=document.querySelectorAll('#toolSurface .e-view');
+  for(var i=0;i<views.length;i++) views[i].classList.remove('on');
+  document.getElementById(id).classList.add('on');
+  setNav(view);
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(view==='patients'){ renderPatients(); renderPatientDetail(); }
+  else if(view==='note'){ renderNoteBanner(); }
+  else if(view==='write'){ renderWritePatient(); renderWrite(); }
+  else if(view==='epcs'){ renderEpcs(); }
+  else if(view==='activate'){ startActivation(); }
+}
+function setNav(view){
+  var map={dashboard:'Dashboard',write:'Prescription',note:'Prescription',review:'Prescription',success:'Prescription',patients:'Patients',patientAdd:'Patients',epcs:'EPCS',checkout:'EPCS',activate:'EPCS'};
+  var label=map[view]||''; var links=document.querySelectorAll('#eNav a');
+  for(var i=0;i<links.length;i++) links[i].classList.toggle('on', links[i].textContent===label);
+}
+function goEpcs(){ go('epcs'); }
+
+/* ===================== IAL2 ===================== */
+function startIal(){
+  var s=document.getElementById('ial2State');
+  s.innerHTML='<div class="e-vstate"><div class="e-vspin"></div><div><div style="font-weight:600;font-size:15px">Verifying identity&hellip;</div><div style="font-size:12px;color:var(--e-ink-soft)">Matching government ID + biometric selfie</div></div></div>';
+  setTimeout(function(){
+    s.innerHTML='<div class="e-vstate" style="background:rgba(61,166,126,.1)"><div class="e-vok"></div><div><div style="font-weight:600;font-size:15px">Identity verified &mdash; IAL2</div><div style="font-size:12px;color:var(--e-ink-soft)">Persona &middot; government ID + selfie liveness</div></div></div><button class="e-btn block" style="margin-top:18px" onclick="finishIal()">Continue to workspace &rarr;</button>';
+  },1500);
+}
+function finishIal(){ STATE.ialDone=true; go('dashboard'); }
+
+/* ===================== STATE RENDER ===================== */
+function renderState(){
+  var chip=document.getElementById('eChip'), txt=document.getElementById('eChipTxt');
+  if(chip){
+    if(STATE.epcsActive){ chip.className='e-chip active'; txt.textContent='EPCS active'; }
+    else { chip.className='e-chip locked'; txt.textContent='EPCS off'; }
+  }
+  var row=document.getElementById('dashEpcsRow');
+  if(row){
+    if(STATE.epcsActive) row.innerHTML='<span class="e-ic ok"></span><div class="rm"><div class="rt">EPCS for controlled substances</div><div class="rs">$20/mo &middot; billed by eNavvi</div></div><span class="e-tag ok">Active</span>';
+    else row.innerHTML='<span class="e-ic off"></span><div class="rm"><div class="rt">EPCS for controlled substances</div><div class="rs">Optional &middot; $20/mo, billed by eNavvi</div></div><span class="e-tag lock">Off</span>';
+  }
+}
+
+/* ===================== Rx ===================== */
+function defaultSig(item){ return item.schedule!=="—" ? 'Inject 0.5 mL (100 mg) intramuscularly once weekly.' : 'Take/use as directed.'; }
+function makeRx(item){ return {item:item, strength:item.strengths[0], qty:'1', days:'28', refills:'0', sig:defaultSig(item), daw:'Substitution permitted', note:''}; }
+function ensureRx(){ if(!rxList.length){ var it=FORMULARY.filter(function(x){return x.sku==='HRT-TST-007'})[0]||FORMULARY[0]; rxList.push(makeRx(it)); } }
+function startRxForSku(sku){
+  var item=FORMULARY.filter(function(x){return x.sku===sku})[0]; if(!item) return;
+  var controlled = item.schedule!=="—";
+  if(controlled && !STATE.epcsActive){ pendingSku=sku; openGate(); return; }
+  rxList=[makeRx(item)]; activeRx=0; go('write');
+}
+var WRITE_GROUPS=[
+  {label:'Estrogen', match:function(p){ return p.cat==='Estrogens'; }},
+  {label:'Progesterone', match:function(p){ return p.cat==='Progesterone'||p.cat==='Progesterone + Estrogen'; }},
+  {label:'Testosterone', match:function(p){ return p.cat==='Testosterone'; }},
+  {label:'Others', match:function(p){ return ['Estrogens','Progesterone','Progesterone + Estrogen','Testosterone'].indexOf(p.cat)<0; }}
+];
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function anyControlled(){ return rxList.some(function(rx){ return rx.item && rx.item.schedule!=="—"; }); }
+function buildDrugPicker(){
+  var host=document.getElementById('drugPicker'); if(!host) return;
+  var opts='<option value="">Select a medication&hellip;</option>';
+  WRITE_GROUPS.forEach(function(g){
+    var items=FORMULARY.filter(g.match); if(!items.length) return;
+    opts+='<optgroup label="'+g.label+'">';
+    items.forEach(function(p){
+      var lock = p.schedule!=='—' ? ' · C-III' : '';
+      var str = p.strengths.length ? ' · '+p.strengths.join(' / ') : '';
+      opts+='<option value="'+p.sku+'">'+p.name+str+lock+'</option>';
+    });
+    opts+='</optgroup>';
+  });
+  host.innerHTML='<div class="e-frow"><div class="e-field"><label>Medication</label><select id="addDrug">'+opts+'</select></div></div>';
+}
+function addRxFromSelect(){
+  var sel=document.getElementById('addDrug'); if(!sel) return;
+  var sku=sel.value;
+  if(!sku) return;
+  var item=FORMULARY.filter(function(x){return x.sku===sku;})[0]; if(!item) return;
+  var controlled = item.schedule!=="—";
+  if(controlled && !STATE.epcsActive){ pendingSku=sku; openGate(); return; }
+  syncRxLines();
+  rxList.push(makeRx(item));
+  activeRx=rxList.length-1;
+  sel.value='';
+  renderRxTabs();
+}
+function switchRx(i){ syncRxLines(); activeRx=i; renderRxTabs(); }
+function removeRxLine(i){
+  syncRxLines();
+  var cur=rxList[activeRx];
+  rxList.splice(i,1);
+  var ni=rxList.indexOf(cur);
+  activeRx = ni>=0 ? ni : Math.min(i, rxList.length-1);
+  if(activeRx<0) activeRx=0;
+  renderRxTabs();
+}
+function syncRxLines(){
+  rxList.forEach(function(rx,i){
+    var g=function(id){ return document.getElementById(id+i); };
+    if(g('rxStrength')) rx.strength=g('rxStrength').value||rx.strength;
+    if(g('rxQty')) rx.qty=g('rxQty').value;
+    if(g('rxDays')) rx.days=g('rxDays').value;
+    if(g('rxRefills')) rx.refills=g('rxRefills').value;
+    if(g('rxSig')) rx.sig=g('rxSig').value;
+    if(g('rxDaw')) rx.daw=g('rxDaw').value;
+    if(g('rxNote')) rx.note=g('rxNote').value;
+  });
+}
+function renderWrite(){ buildDrugPicker(); renderRxTabs(); }
+function toggleReviewBtn(){ var b=document.getElementById('toReviewBtn'); if(b){ b.style.opacity=rxList.length?'1':'.45'; b.style.pointerEvents=rxList.length?'auto':'none'; } }
+function renderRxTabs(){
+  var host=document.getElementById('rxLines'); if(!host) return;
+  if(!rxList.length){
+    host.innerHTML='<div class="rx-empty first">No medications on this prescription yet &mdash; select a product above and choose <b>Add to prescription</b>. Each medication you add becomes its own tab here.</div>';
+    toggleReviewBtn(); return;
+  }
+  if(activeRx>=rxList.length) activeRx=rxList.length-1;
+  if(activeRx<0) activeRx=0;
+  var tabs='<div class="rx-tabs">';
+  rxList.forEach(function(rx,i){
+    var c=rx.item.schedule!=="—";
+    tabs+='<button class="rx-tab'+(i===activeRx?' on':'')+'" onclick="switchRx('+i+')">'+
+      '<span class="rx-tab-num">'+(i+1)+'</span>'+
+      '<span class="rx-tab-nm">'+rx.item.name+'</span>'+
+      (c?'<span class="rx-tab-cii">C-III</span>':'')+
+      '<span class="rx-tab-x" title="Remove medication" onclick="event.stopPropagation();removeRxLine('+i+')">&times;</span></button>';
+  });
+  tabs+='</div>';
+  var i=activeRx, rx=rxList[i], p=rx.item, controlled=p.schedule!=="—";
+  var strOpts=p.strengths.map(function(s){ return '<option'+(s===rx.strength?' selected':'')+'>'+esc(s)+'</option>'; }).join('');
+  var dawSel=function(v){ return rx.daw===v?' selected':''; };
+  var panel='<div class="rx-tabpanel">'+
+    '<div class="rx-line-head"><div class="rx-ava" style="background:'+(controlled?'#FBF1DD':'rgba(59,183,160,.14)')+';color:'+(controlled?'#A9742A':'var(--e-teal-deep)')+'">Rx</div>'+
+      '<div style="flex:1"><div class="rx-t">'+p.name+'</div><div class="rx-s">generic '+p.brand+' &middot; '+p.form+'</div></div>'+
+      (controlled?'<span class="rx-line-cii">Schedule III</span>':'')+'</div>'+
+    '<div class="e-frow"><div class="e-field"><label>Strength</label><select id="rxStrength'+i+'">'+strOpts+'</select></div><div class="e-field"><label>Quantity</label><input id="rxQty'+i+'" value="'+esc(rx.qty)+'"></div></div>'+
+    '<div class="e-frow"><div class="e-field"><label>Days supply</label><input id="rxDays'+i+'" value="'+esc(rx.days)+'"></div><div class="e-field"><label>Refills</label><input id="rxRefills'+i+'" value="'+esc(rx.refills)+'"></div></div>'+
+    '<div class="e-frow full"><div class="e-field"><label>Directions (Sig)</label><textarea id="rxSig'+i+'">'+esc(rx.sig)+'</textarea></div></div>'+
+    '<div class="e-frow"><div class="e-field"><label>Dispense as written</label><select id="rxDaw'+i+'"><option'+dawSel('Substitution permitted')+'>Substitution permitted</option><option'+dawSel('Dispense as written (DAW)')+'>Dispense as written (DAW)</option></select></div><div class="e-field"><label>Note to pharmacy</label><input id="rxNote'+i+'" value="'+esc(rx.note)+'" placeholder="Optional"></div></div>'+
+  '</div>';
+  host.innerHTML=tabs+panel;
+  toggleReviewBtn();
+}
+function toReview(){
+  if(!rxList.length) return;
+  syncRxLines();
+  buildReview(); go('review');
+}
+function od(l,v){ return '<div class="e-od"><label>'+l+'</label><div class="v">'+v+'</div></div>'; }
+function medRow(rx,i){
+  var c=rx.item.schedule!=="—";
+  return '<div class="e-od" style="grid-column:1/-1"><label>Medication '+(i+1)+(c?' &middot; Schedule III':'')+'</label>'+
+    '<div class="v"><b>'+rx.item.name+'</b> &middot; '+rx.strength+
+    '<br><span style="color:var(--e-ink-soft);font-weight:400;font-size:12.5px">'+rx.sig+'</span>'+
+    '<br><span style="color:var(--e-ink-soft);font-weight:400;font-size:12.5px">Qty '+rx.qty+' &middot; '+rx.days+' days &middot; '+rx.refills+' refills &middot; '+rx.daw+(rx.note?' &middot; '+rx.note:'')+'</span></div></div>';
+}
+function buildReview(){
+  var pt=currentPatient;
+  var controlled = anyControlled();
+  var meds=rxList.map(medRow).join('');
+  document.getElementById('reviewOrder').innerHTML='<h3>Prescription &mdash; '+rxList.length+' medication'+(rxList.length>1?'s':'')+'</h3><div class="e-ogrid">'+
+    od('Patient', pt.name+' &middot; '+pt.sex+' &middot; DOB '+pt.dob)+
+    od('Prescriber','Maya Ellison, MD &middot; NPI 1748293154')+
+    meds+
+    od('Schedule', controlled?'Includes Schedule III (controlled)':'Non-controlled')+
+    od('Pharmacy', rxPharmacy? rxPharmacy.name+' &middot; NPI '+rxPharmacy.npi : '&mdash;')+
+  '</div>';
+  document.getElementById('reviewSign').innerHTML = controlled ? epcsSignCard() : simpleSignCard();
+  document.getElementById('signBtn').textContent = controlled ? 'Sign with biometric & transmit' : 'Sign & transmit';
+  renderPharmBody();
+}
+function epcsSignCard(){
+  var n=rxList.filter(function(rx){return rx.item.schedule!=="—";}).length;
+  return '<div class="e-epcs"><div class="e-epcs-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> EPCS &middot; Schedule III</div><h3>Controlled-substance signing</h3><p>'+n+' Schedule III item'+(n>1?'s on this prescription are':' on this prescription is')+' signed under EPCS with DEA-compliant two-factor authentication.</p><div class="e-epcs-grid"><div class="e-epcs-list">'+
+    '<div class="e-erow"><span class="e-echk"></span><div><div class="e-ert">Identity proofed &mdash; IAL2</div><div class="e-erm">Persona &middot; ID + selfie</div></div><span class="e-ertime">Verified</span></div>'+
+    '<div class="e-erow"><span class="e-echk"></span><div><div class="e-ert">DEA registration verified</div><div class="e-erm">BE4829137 &middot; TX &middot; in-house</div></div><span class="e-ertime">Verified</span></div>'+
+    '<div class="e-erow"><span class="e-echk"></span><div><div class="e-ert">Logical access control</div><div class="e-erm">Two-person separation of duties</div></div><span class="e-ertime">Set</span></div>'+
+    '<div class="e-erow pending"><span class="e-echk"></span><div><div class="e-ert">Biometric two-factor signature</div><div class="e-erm">Microsoft Authenticator &middot; Face ID</div></div><span class="e-ertime">Required</span></div>'+
+  '</div><div class="e-bio"><div class="e-bio-phone"><div class="e-ring"></div></div><div class="e-bio-t">Ready to sign</div><div class="e-bio-s">Approve on your device when you sign</div></div></div></div>';
+}
+function simpleSignCard(){
+  return '<div class="e-card e-pad" style="margin-bottom:20px"><div class="e-cardhead"><h3 class="e-h3">Electronic signature</h3></div><div class="e-row"><span class="e-ic ok"></span><div class="rm"><div class="rt">Prescriber identity verified &mdash; IAL2</div></div><span class="e-tag ok">Verified</span></div><div class="e-row"><span class="e-ic ok"></span><div class="rm"><div class="rt">Non-controlled &mdash; standard e-signature</div><div class="rs">No EPCS two-factor required</div></div><span class="e-tag ok">Ready</span></div></div>';
+}
+function setPharmMode(mode){
+  pharmMode=mode;
+  var btns=document.getElementById('pharmMode').children;
+  btns[0].classList.toggle('on', mode==='hrt');
+  btns[1].classList.toggle('on', mode==='other');
+  if(mode==='hrt'){ rxPharmacy=HRT_PHARMACY; }
+  else if(!rxPharmacy || rxPharmacy.hrt){ rxPharmacy=null; }
+  renderPharmBody();
+  updateReviewPharmacy();
+}
+function renderPharmBody(){
+  var host=document.getElementById('pharmBody'); if(!host) return;
+  if(pharmMode==='hrt'){
+    host.innerHTML='<div class="rx-pharm-hrt"><div class="hlogo">HRT<br>Club</div><div style="flex:1">'+
+      '<div class="ht">'+HRT_PHARMACY.name+'</div>'+
+      '<div class="hs">'+HRT_PHARMACY.addr+'<br>Surescripts NPI '+HRT_PHARMACY.npi+'</div>'+
+      '<span class="hbadge">Member pricing · in-network</span></div></div>';
+    return;
+  }
+  host.innerHTML='<div class="rx-pharm-search">'+
+    '<div class="rx-pharm-searchbar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>'+
+      '<input id="pharmSearch" placeholder="Search by pharmacy name, city, or NPI" oninput="renderPharmResults()"></div>'+
+    '<div class="rx-pharm-results" id="pharmResults"></div>'+
+    '<div id="pharmSelected"></div></div>';
+  renderPharmResults();
+}
+function renderPharmResults(){
+  var host=document.getElementById('pharmResults'); if(!host) return;
+  var sEl=document.getElementById('pharmSearch'); var q=(sEl?sEl.value:'').toLowerCase().trim();
+  var matches = q ? PHARMACY_DIRECTORY.filter(function(p){
+    return (p.name+' '+p.addr+' '+p.npi).toLowerCase().indexOf(q)>=0;
+  }) : PHARMACY_DIRECTORY.slice(0,4);
+  if(!matches.length){ host.innerHTML='<div class="rx-pharm-empty">No pharmacies match &ldquo;'+esc(q)+'&rdquo;. Try a name, city, or NPI.</div>'; renderPharmSelected(); return; }
+  host.innerHTML=matches.map(function(p){
+    var on = rxPharmacy && !rxPharmacy.hrt && rxPharmacy.npi===p.npi;
+    return '<div class="rx-pharm-result'+(on?' on':'')+'" onclick="selectPharmacy(\''+p.npi+'\')">'+
+      '<span class="rp-ic"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4z"/><path d="M9 6V4h6v2M12 10v6M9 13h6"/></svg></span>'+
+      '<div style="flex:1"><div class="rp-nm">'+p.name+'</div><div class="rp-sub">'+p.addr+' · NPI '+p.npi+'</div></div>'+
+      '<span class="rp-check"></span></div>';
+  }).join('');
+  renderPharmSelected();
+}
+function selectPharmacy(npi){
+  var p=PHARMACY_DIRECTORY.filter(function(x){return x.npi===npi;})[0];
+  if(p){ rxPharmacy=p; }
+  renderPharmResults();
+  updateReviewPharmacy();
+}
+/* keep the review summary's pharmacy line in sync with the current selection */
+function updateReviewPharmacy(){
+  var ord=document.getElementById('reviewOrder'); if(!ord) return;
+  var labels=ord.querySelectorAll('.e-od label');
+  for(var i=0;i<labels.length;i++){
+    if(labels[i].textContent==='Pharmacy'){
+      var v=labels[i].parentNode.querySelector('.v');
+      if(v) v.innerHTML = rxPharmacy ? rxPharmacy.name+' &middot; NPI '+rxPharmacy.npi : '&mdash;';
+    }
+  }
+}
+function renderPharmSelected(){
+  var host=document.getElementById('pharmSelected'); if(!host) return;
+  if(rxPharmacy && !rxPharmacy.hrt){
+    host.innerHTML='<div class="rx-pharm-selected"><div style="flex:1"><div class="ps-nm">'+rxPharmacy.name+'</div>'+
+      '<div class="ps-sub">'+rxPharmacy.addr+' · NPI '+rxPharmacy.npi+'</div></div><span class="ps-tag">Routing here</span></div>';
+  } else { host.innerHTML=''; }
+}
+function sign(){
+  if(!rxPharmacy){
+    var host=document.getElementById('pharmSelected');
+    if(host){ host.innerHTML='<div class="rx-pharm-empty" style="border-color:var(--e-red);color:var(--e-red)">Select a destination pharmacy before signing.</div>'; }
+    return;
+  }
+  if(anyControlled()) openBio(); else toSuccess();
+}
+
+/* ===================== BIOMETRIC ===================== */
+function openBio(){
+  var m=document.getElementById('bioModal'); m.classList.remove('hidden');
+  document.getElementById('bioT').textContent='Waiting for approval…';
+  var n=rxList.filter(function(rx){return rx.item.schedule!=="—";}).length;
+  document.getElementById('bioS').textContent='Schedule III · '+n+' controlled item'+(n>1?'s':'');
+  bioTimer=setTimeout(completeBio,2400);
+}
+function closeBio(){ document.getElementById('bioModal').classList.add('hidden'); if(bioTimer){clearTimeout(bioTimer);bioTimer=null;} }
+function completeBio(){
+  if(bioTimer){clearTimeout(bioTimer);bioTimer=null;}
+  document.getElementById('bioT').textContent='Approved ✓';
+  setTimeout(function(){ document.getElementById('bioModal').classList.add('hidden'); toSuccess(); },650);
+}
+function toSuccess(){ buildSuccess(); go('success'); }
+function buildSuccess(){
+  var pt=currentPatient;
+  var controlled = anyControlled();
+  var base=Math.floor(2e7+Math.random()*7.9e7);
+  var now=new Date();
+  var ts=now.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' · '+now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  var meds=rxList.map(function(rx,i){
+    var c=rx.item.schedule!=="—";
+    return '<div class="e-od" style="grid-column:1/-1"><label>'+rx.item.name+(c?' &middot; Schedule III':'')+'</label><div class="v"><span class="e-mono">RX-'+(base+i)+'</span> &middot; '+rx.strength+' &middot; Qty '+rx.qty+'</div></div>';
+  }).join('');
+  var ph = rxPharmacy || HRT_PHARMACY;
+  document.getElementById('successReceipt').innerHTML='<div class="rg">'+
+    od('Status','Transmitted &middot; Surescripts &middot; '+rxList.length+' Rx')+
+    od('Patient', pt.name)+
+    meds+
+    od('Pharmacy', ph.name + (ph.hrt?' <span style="color:var(--e-teal-deep);font-weight:600">(The HRT Club)</span>':''))+
+    od('Pharmacy NPI','<span class="e-mono">'+ph.npi+'</span>')+
+    od('Signature', controlled?'EPCS &middot; biometric two-factor':'Electronic signature')+
+    od('Transmitted', ts)+
+  '</div>';
+  var lede=document.getElementById('successLede');
+  if(lede){ lede.innerHTML='Sent via Surescripts to <b>'+ph.name+'</b>. A copy is on the patient\u2019s eNavvi record.'; }
+}
+function resetFlow(){ rxList=[]; activeRx=0; rxPharmacy=HRT_PHARMACY; pharmMode='hrt'; go('write'); }
+
+/* ===================== EPCS FLOW ===================== */
+function renderEpcs(){
+  var b=document.getElementById('epcsBody');
+  if(STATE.epcsActive){
+    b.innerHTML='<div class="e-active"><div class="ah"><span class="bk"></span>EPCS is active</div>'+
+      '<div class="e-arow"><span class="rk"></span>DEA registration verified &mdash; BE4829137 (TX), in-house</div>'+
+      '<div class="e-arow"><span class="rk"></span>Two-factor signing bound &mdash; Microsoft Authenticator biometric</div>'+
+      '<div class="e-arow"><span class="rk"></span>Identity proofed &mdash; IAL2 (carried over)</div>'+
+      '<div class="e-arow"><span class="rk"></span>WORM audit trail &mdash; 10-year retention</div></div>'+
+      '<div class="e-boundary"><div class="bh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 5 6v5c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6l-7-3Z"/></svg> Billing</div>$20/month, billed by <b>eNavvi</b>. The HRT Club collects no payment for EPCS.</div>';
+  } else {
+    b.innerHTML='<div class="e-strip locked"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="sb"><div class="st">EPCS is not active</div><div class="ss">You can prescribe non-controlled medications for free. To prescribe <b>controlled substances</b> (Schedule III testosterone), activate EPCS.</div></div></div>'+
+      '<div class="e-grid2" style="align-items:start"><div class="e-plan"><div class="pe">EPCS add-on</div><div class="pp">$20<span> / month</span></div><div class="e-feats">'+
+        '<div class="e-feat"><span class="fk"></span>Prescribe Schedule II&ndash;V controlled substances</div>'+
+        '<div class="e-feat"><span class="fk"></span>DEA-compliant two-factor signing</div>'+
+        '<div class="e-feat"><span class="fk"></span>WORM audit trail &middot; 10-year retention</div>'+
+        '<div class="e-feat"><span class="fk"></span>Cancel anytime</div></div>'+
+        '<button class="e-btn block" style="margin-top:24px" onclick="goCheckout()">Activate EPCS &mdash; $20/mo &rarr;</button></div>'+
+        '<div class="e-boundary"><div class="bh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 5 6v5c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6l-7-3Z"/></svg> Who pays for what</div>You pay <b>eNavvi</b> $20/month for EPCS. <b>The HRT Club collects no payment</b> and is not part of this transaction.</div></div>';
+  }
+}
+function goCheckout(){ go('checkout'); }
+function startSubscription(){ STATE.subscribed=true; go('activate'); }
+function startActivation(){
+  var a1=document.getElementById('act1'), a2=document.getElementById('act2'), fin=document.getElementById('actFinish');
+  fin.classList.add('hidden');
+  a1.innerHTML='<div class="cspin"></div><div><div class="cn">Verifying DEA registration&hellip;</div><div class="cm">In-house verification</div></div>';
+  a2.style.opacity='.5'; a2.innerHTML='<div class="cspin" style="border-top-color:var(--e-line);animation:none"></div><div><div class="cn">Bind two-factor signing</div><div class="cm">Microsoft Authenticator biometric</div></div>';
+  setTimeout(function(){
+    a1.innerHTML='<div class="ck"></div><div><div class="cn">DEA registration verified</div><div class="cm">BE4829137 &middot; TX &middot; verified in-house</div></div>';
+    a2.style.opacity='1'; a2.innerHTML='<div class="cspin"></div><div><div class="cn">Binding two-factor signing&hellip;</div><div class="cm">Microsoft Authenticator biometric</div></div>';
+    setTimeout(function(){
+      a2.innerHTML='<div class="ck"></div><div><div class="cn">Two-factor signing bound</div><div class="cm">Microsoft Authenticator &middot; biometric Face ID</div></div>';
+      fin.classList.remove('hidden');
+    },1500);
+  },1500);
+}
+function finishActivation(){ STATE.epcsActive=true; STATE.subscribed=true; renderState(); go('epcs'); }
+function openGate(){ document.getElementById('gateModal').classList.remove('hidden'); }
+function closeGate(){ document.getElementById('gateModal').classList.add('hidden'); }
+
+/* ===================== PATIENTS ===================== */
+function initials(n){ var p=n.trim().split(/\s+/); return (p[0][0]+(p[1]?p[1][0]:'')).toUpperCase(); }
+function val(id){ var e=document.getElementById(id); return e?e.value.trim():''; }
+function renderPatients(){
+  var sEl=document.getElementById('ptSearch'); var q=(sEl?sEl.value:'').toLowerCase();
+  var list=document.getElementById('ptList'); list.innerHTML='';
+  PATIENTS.filter(function(p){return p.name.toLowerCase().indexOf(q)>=0}).forEach(function(p){
+    var it=document.createElement('div');
+    it.className='e-pt-item'+(currentPatient&&currentPatient.id===p.id?' on':'');
+    it.onclick=function(){ selectPatient(p.id); };
+    it.innerHTML='<div class="e-pt-ava">'+initials(p.name)+'</div><div style="flex:1;min-width:0"><div class="e-pt-nm">'+p.name+'</div><div class="e-pt-sb">'+p.sex+' &middot; DOB '+p.dob+'</div></div>';
+    list.appendChild(it);
+  });
+}
+function selectPatient(id){ currentPatient=PATIENTS.filter(function(p){return p.id===id})[0]; renderPatients(); renderPatientDetail(); }
+function ptf(l,v){ return '<div class="e-pt-f"><label>'+l+'</label><div class="v">'+v+'</div></div>'; }
+function renderPatientDetail(){
+  var p=currentPatient, d=document.getElementById('ptDetail');
+  if(!p){ d.innerHTML='<div class="e-pt-detail"><div class="e-empty">Select a patient.</div></div>'; return; }
+  var allergies = p.allergies.length ? p.allergies.map(function(a){return '<span class="e-allergy">'+a+'</span>'}).join('') : '<span class="e-allergy none">No known allergies</span>';
+  var rx = p.rx.length ? p.rx.map(function(r){return '<div class="e-rxrow"><span class="rd"></span><div><div class="rt">'+r.name+'</div><div class="rsub">'+r.detail+'</div></div><span class="rtime">'+r.when+'</span></div>'}).join('') : '<div class="e-empty">No eNavvi-prescribed history yet.</div>';
+  d.innerHTML='<div class="e-pt-detail"><div class="e-pt-dh"><div class="big">'+initials(p.name)+'</div><div style="flex:1"><h3>'+p.name+'</h3><div class="sub">'+p.sex+' &middot; DOB '+p.dob+' &middot; '+p.age+' yrs</div></div><button class="e-btn sm ghost" style="color:var(--e-ink);border-color:var(--e-line)" onclick="go(\'note\')">Encounter note</button><button class="e-btn sm" onclick="go(\'write\')">Write Rx</button></div>'+
+    '<div class="e-pt-grid">'+ptf('MRN',p.mrn)+ptf('Phone',p.phone)+ptf('Email',p.email)+'</div>'+
+    '<div class="e-pt-sec">Allergies</div><div class="e-allergies">'+allergies+'</div>'+
+    '<div class="e-pt-sec">eNavvi-prescribed history</div>'+rx+'</div>';
+}
+function addPatient(){
+  var f=val('paFirst'), l=val('paLast'); if(!f&&!l){ f='New'; l='Patient'; }
+  var p={ id:'p'+(PATIENTS.length+1+Math.floor(Math.random()*1000)), name:(f+' '+l).trim(), sex:val('paSex')||'—', dob:val('paDob')||'—', age:'—', mrn:'HRT-'+Math.floor(10000+Math.random()*89999), phone:val('paPhone')||'—', email:val('paEmail')||'—', allergies:[], rx:[] };
+  PATIENTS.unshift(p); currentPatient=p;
+  ['paFirst','paLast','paDob','paPhone','paEmail'].forEach(function(id){ var e=document.getElementById(id); if(e)e.value=''; });
+  go('patients');
+}
+function patientBannerHTML(label){
+  var p=currentPatient;
+  return '<div class="nb-ava">'+initials(p.name)+'</div><div style="flex:1"><div class="nb-t">'+p.name+'</div><div class="nb-s">'+p.sex+' &middot; DOB '+p.dob+' &middot; '+(label||'')+'</div></div>';
+}
+function renderNoteBanner(){ if(currentPatient) document.getElementById('noteBanner').innerHTML=patientBannerHTML('Encounter note'); }
+function renderWritePatient(){ if(currentPatient) document.getElementById('writePatient').innerHTML=patientBannerHTML('New prescription'); }
+function saveNote(){ var btns=document.querySelectorAll('#vNote .e-foot-nav .e-btn'); if(btns[0]){ btns[0].textContent='Saved ✓'; setTimeout(function(){btns[0].textContent='Save note';},1500); } }
+
+/* ===================== INIT ===================== */
+currentPatient=PATIENTS[0];
+ensureRx();
+renderState();
+
+</script>
+</body>
+</html>
